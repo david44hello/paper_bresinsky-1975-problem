@@ -1,4 +1,4 @@
-# Bresinsky's problem (1975) is false
+# Bresinsky's problem (1975) has a negative answer
 
 ## What is in this repository
 

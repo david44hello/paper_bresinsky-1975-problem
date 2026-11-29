@@ -2,7 +2,7 @@
 
 Author: Dave Goel
 
-This directory collects the exact symbolic and arithmetic verification scripts accompanying Sections 7.4, 8.2, and 8.3 of *Bresinsky's problem (1975) is false, and other miscellanea*. Note that `verify_22_at_most_2_per_miss.py` indexes the five generators of a $5$-generated numerical semigroup as `g1, ..., g5`, whereas the Theorem 8.3 scripts (`verify_disj23_*.py`) index them as `g0, ..., g4` (both corresponding to $n_1, \dots, n_5$ in the paper).
+This directory collects the exact symbolic and arithmetic verification scripts accompanying Sections 7.4, 8.2, and 8.3 of *Bresinsky's problem (1975) has a negative answer, and other miscellanea*. Note that `verify_22_at_most_2_per_miss.py` indexes the five generators of a $5$-generated numerical semigroup as `g1, ..., g5`, whereas the Theorem 8.3 scripts (`verify_disj23_*.py`) index them as `g0, ..., g4` (both corresponding to $n_1, \dots, n_5$ in the paper).
 
 ## Contents
 
