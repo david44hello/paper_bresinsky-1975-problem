@@ -1,0 +1,146 @@
+version: v0.4
+project:
+  name: Bresinsky's problem (1975) has a negative answer
+  description: >-
+    For every fixed embedding dimension e ≥ 8, constructs an explicit family of symmetric numerical
+    semigroups whose minimal presentation sizes are unbounded (Theorem 1.1) and whose interior graded
+    Betti numbers over every field diverge simultaneously in all degrees 1 ≤ i ≤ e - 2 (Theorem 1.2).
+    For embedding dimension 5, proves the quadratic bound ρ ≤ 5 + 75 t² on the minimal presentation
+    size in terms of the semigroup type t (Theorem 1.3), deduces uniform presentation bounds from
+    uniform type bounds, and gives an independent formal proof that almost-symmetric 5-generator
+    numerical semigroups satisfy t ≤ 473 and hence ρ ≤ 16,779,680 (Corollary 1.4). For symmetric
+    5-generator numerical semigroups, proves ρ ≤ 60 and establishes the complete graded Betti vector
+    (1, ρ, 2ρ - 2, ρ, 1) over every field, with middle Betti number at most 118 (Theorem 1.5).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.AC
+  - math.CO
+  msc2020:
+  - 13D02
+  - 20M14
+  - 13H10
+sources:
+- title: Bresinsky's problem (1975) has a negative answer
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24633634
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24633634
+  relationship: formalizes
+- title: Bresinsky's problem (1975) has a negative answer, and other miscellanea
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24633632
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24633632
+  relationship: background
+status:
+  scope: >-
+    Proves the unconditional headline statements of Theorems 1.1, 1.2, 1.3, Corollary 1.4
+    (uniform family bound and independent almost-symmetric bounds t ≤ 473 and ρ ≤ 16,779,680),
+    and Theorem 1.5 (ρ ≤ 60 and complete graded Betti vector over every field) in Lean 4.35.0
+    from the three standard axioms alone (propext, Classical.choice, Quot.sound) with zero sorry.
+    Posted v1.00 editions: Focused 19-page PDF (10.5281/zenodo.24633634, MD5
+    6bb14efa55a7fd1878fba406152a03b2) and Expanded 30-page PDF (10.5281/zenodo.24633632, MD5
+    3759afdf10ac2f55927faf1d395fc8a8); Theorems 1.1-1.3 and Corollary 1.4 start on p. 4 and
+    Theorem 1.5 starts on p. 5 in both editions. The smaller bound 120,005 is deduced immediately
+    after Corollary 1.4 (outside its numbered statement) from the published type bound t ≤ 40 for
+    nearly Gorenstein semigroups outside the almost-symmetric subclass (Moscariello-Strazzanti
+    Theorem 2.10) and is outside the checked targets; the two middle Betti degrees in that nearly
+    Gorenstein question remain open. The expanded edition's computer-certified bound ρ ≤ 41 is
+    also outside the Lean scope. The signed ring statements concern graded monomial curve rings
+    over fields; the paper explains the classical passages to Gorenstein rings (Kunz 1970) and
+    completion.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: AI agents wrote Lean and carried out machine checks under the author's direction.
+fidelity:
+  divergences: >-
+    Ring Betti statements are formalized for graded monomial curve rings over arbitrary fields
+    via CategoryTheory.Tor; classical passages to Gorenstein rings and completed local rings are
+    discussed in the paper. Corollary 1.4's checked almost-symmetric targets use the independently
+    proved type bound t ≤ 473 (giving ρ ≤ 16,779,680); the smaller bound 120,005 deduced
+    immediately after Corollary 1.4 from the cited nearly Gorenstein type bound t ≤ 40 is outside
+    the checked targets, and Theorem 1.5 checks the Lean bound ρ ≤ 60 rather than the expanded
+    edition's computer-certified bound 41.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: >-
+    Independent verification matched all 39 focused and 57 expanded statement and proof environments
+    against both posted Zenodo PDFs (Focused MD5 6bb14efa55a7fd1878fba406152a03b2, Expanded MD5
+    3759afdf10ac2f55927faf1d395fc8a8), cold-built all 118 Lean 4.35.0 modules, ran kernel replay
+    on all 117 modules declaring constants (six extra declarations checked in module replay only),
+    verified the safe export across six checkers plus nanoda 0.4.32, and passed standard and
+    paranoid comparator checks.
+alignment:
+  namespace: Bresinsky
+  statements:
+  - source: Supporting finite-presentation existence lemma (used by presentationNumber)
+    lean: Bresinsky.exists_presentation_size
+    module: RegistryChallenge
+    status: proved
+    note: Existence of a finite presentation for any finite generator tuple (presentationNumber then takes the minimum).
+  - source: Theorem 1.1 (explicit symmetric family and gluing recurrence, p. 4)
+    lean: Bresinsky.focused_theorem_1_1
+    module: RegistryChallenge
+    status: proved
+    note: Eight-generator cube family and iterated odd gluings of embedding dimension 8 + r.
+  - source: Theorem 1.1 (unbounded presentation size for every edim ≥ 8, p. 4)
+    lean: Bresinsky.symmetric_presentation_unbounded
+    module: RegistryChallenge
+    status: proved
+    note: Symmetric numerical semigroups in every fixed embedding dimension e ≥ 8 exceeding any bound.
+  - source: Theorem 1.2 (base bounds, gluing convolution, interior lower bounds, p. 4)
+    lean: Bresinsky.FocusedBetti.family
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional graded Tor Betti bounds over every field K for the glued family.
+  - source: Theorem 1.2 (simultaneous divergence of all interior Betti numbers, p. 4)
+    lean: Bresinsky.FocusedBetti.divergence
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional simultaneous divergence in degrees 1 ≤ i ≤ e - 2 over every field K.
+  - source: Theorem 1.3 (quadratic bound in embedding dimension 5, p. 4)
+    lean: Bresinsky.focused_theorem_1_3
+    module: RegistryChallenge
+    status: proved
+    note: Minimal presentation size ρ ≤ 5 + 75 t² for every 5-generator numerical semigroup.
+  - source: Corollary 1.4 (uniform family bound from bounded type, p. 4)
+    lean: Bresinsky.focused_corollary_1_4_family
+    module: RegistryChallenge
+    status: proved
+    note: Uniform presentation bound 5 + 75 T² for any family of 5-generator semigroups of type ≤ T.
+  - source: Corollary 1.4 (independent almost-symmetric type bound t ≤ 473, p. 4)
+    lean: Bresinsky.MoscarielloType.type_le
+    module: RegistryChallenge
+    status: proved
+    note: Independent formal proof of type ≤ 473 for almost-symmetric 5-generator semigroups.
+  - source: Corollary 1.4 (unconditional almost-symmetric presentation bound, p. 4)
+    lean: Bresinsky.MoscarielloType.presentation_le
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional presentation bound ρ ≤ 16,779,680 for almost-symmetric 5-generator semigroups.
+  - source: Theorem 1.5 (symmetric 5-generator presentation bound ρ ≤ 60, p. 5)
+    lean: Bresinsky.focused_theorem_1_5_presentation
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional Lean bound ρ ≤ 60 under signed semigroup symmetry.
+  - source: Theorem 1.5 (complete symmetric 5-generator Betti vector, p. 5)
+    lean: Bresinsky.FocusedBetti.five
+    module: RegistryChallenge
+    status: proved
+    note: Graded Betti vector (1, ρ, 2ρ - 2, ρ, 1) over every field K with β₁, β₃ ≤ 60 and β₂ ≤ 118.

@@ -9,3 +9,11 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "Bresinsky"
+
+[[lean_lib]]
+name = "RegistryChallenge"
+roots = ["RegistryChallenge"]
+
+[[lean_lib]]
+name = "RegistrySolution"
+roots = ["RegistrySolution"]

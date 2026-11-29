@@ -20,7 +20,7 @@ def oddGluing (S : AddSubmonoid ℕ) (d : ℕ) : AddSubmonoid ℕ where
   zero_mem' := ⟨0, S.zero_mem, 0, by simp⟩
   add_mem' := by
     rintro _ _ ⟨x, hx, k, rfl⟩ ⟨y, hy, l, rfl⟩
-    exact ⟨x + y, S.add_mem hx hy, k + l, by rw [Nat.add_mul k l d]; omega⟩
+    exact ⟨x + y, S.add_mem hx hy, k + l, by rw [Nat.mul_add, Nat.add_mul, Nat.add_add_add_comm]⟩
 
 variable {S : AddSubmonoid ℕ} {d : ℕ}
 

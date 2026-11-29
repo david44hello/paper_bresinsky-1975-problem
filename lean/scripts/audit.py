@@ -38,10 +38,13 @@ def scan_sources():
             if not filename.endswith(".lean"):
                 continue
             path = Path(folder) / filename
+            rel = path.relative_to(ROOT).as_posix()
             source = path.read_text(encoding="utf-8")
             for match in FORBIDDEN.finditer(source):
+                if rel == "RegistryChallenge.lean" and match.group() == "sorry":
+                    continue
                 line = source.count("\n", 0, match.start()) + 1
-                violations.append(f"{path.relative_to(ROOT)}:{line}: {match.group()}")
+                violations.append(f"{rel}:{line}: {match.group()}")
     if violations:
         raise ValueError("Forbidden Lean source constructs:\n" + "\n".join(violations))
 
