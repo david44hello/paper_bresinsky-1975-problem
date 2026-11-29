@@ -1,5 +1,7 @@
 # Bresinsky's problem (1975) has a negative answer
 
+The paper: https://doi.org/10.5281/zenodo.24633633 · [Expanded companion](https://doi.org/10.5281/zenodo.24633631)
+
 ## What is in this repository
 
 - [lean/](lean/) — Lean 4 statements and unconditional proofs (from Lean's three standard axioms alone) of Theorems 1.1–1.3, Corollary 1.4 (including $t(S) \le 473$), and Theorem 1.5 on their stated numerical-semigroup domains, together with the reading guide ([lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md)), claim map, and check script.
