@@ -45,10 +45,27 @@ status:
     (uniform family bound and independent almost-symmetric bounds t ≤ 473 and ρ ≤ 16,779,680),
     and Theorem 1.5 (ρ ≤ 60 and complete graded Betti vector over every field) in Lean 4.35.0
     from the three standard axioms alone (propext, Classical.choice, Quot.sound) with zero sorry.
-    Posted v1.00 editions: Focused 19-page PDF (10.5281/zenodo.24633634, MD5
-    6bb14efa55a7fd1878fba406152a03b2) and Expanded 30-page PDF (10.5281/zenodo.24633632, MD5
+    Posted v1.00 editions: Focused 19-page PDF (10.5281/zenodo.24633634, concept
+    10.5281/zenodo.24633633, MD5 6bb14efa55a7fd1878fba406152a03b2) and Expanded 30-page PDF
+    (10.5281/zenodo.24633632, concept 10.5281/zenodo.24633631, MD5
     3759afdf10ac2f55927faf1d395fc8a8); Theorems 1.1-1.3 and Corollary 1.4 start on p. 4 and
-    Theorem 1.5 starts on p. 5 in both editions. The smaller bound 120,005 is deduced immediately
+    Theorem 1.5 starts on p. 5 in both editions. Note on PDF fingerprints: lean/CLAIM_MAP.tsv,
+    lean/PROOF_STEPS.tsv, and the original table in lean/AUDIT_NOTES.md (frozen under paper tag
+    v1.00) record the earlier pre-posting v1.00 renders under the initial title (Focused PDF MD5
+    4b0f90c10f9b97cccc8a87f2a46c28b4, TeX 11ed2e204612fcfaff776f00173b5371; Expanded PDF MD5
+    dc15638ee816723f1a69731f19cc4de0, TeX 24d3ffaaa8b2e85482658531fc3e60f4). The final
+    Zenodo-posted v1.00 PDFs (Focused TeX 02f2e70a298d910070f24f2e7f43fae2 / PDF
+    6bb14efa55a7fd1878fba406152a03b2 and Expanded TeX 7920a56c1b0447f20b223a35089260be / PDF
+    3759afdf10ac2f55927faf1d395fc8a8) update the pre-posting renders in title wording ("has a
+    negative answer"), page-1 Lean footnote wording (with no URL changes), abstract prose (adding
+    the Moscariello-Strazzanti t ≤ 40 / ρ ≤ 120,005 attribution and scoping the expanded
+    abstract's Lean sentence), introduction/survey prior-work claims, Table 1, and bibliography
+    ([MS25c, Theorem 2.10]), post-Corollary 1.4 attribution prose and minor unnumbered focused
+    expository remarks, and three figures (Figure 1(c) Before/After redesign and Panels (a)-(b)
+    polish in fig_survey.tex, plus layout polish in fig_mayer_vietoris.tex and fig_matching.tex);
+    independent source diff confirmed that all 39 focused and 57 expanded theorem, corollary,
+    lemma, proposition, and proof environments are byte-identical between the pre-posting renders
+    and the posted Zenodo PDFs. The smaller bound 120,005 is deduced immediately
     after Corollary 1.4 (outside its numbered statement) from the published type bound t ≤ 40 for
     nearly Gorenstein semigroups outside the almost-symmetric subclass (Moscariello-Strazzanti
     Theorem 2.10) and is outside the checked targets; the two middle Betti degrees in that nearly
@@ -80,12 +97,20 @@ review:
   reviewers:
   - OpenAI Codex
   notes: >-
-    Independent verification matched all 39 focused and 57 expanded statement and proof environments
-    against both posted Zenodo PDFs (Focused MD5 6bb14efa55a7fd1878fba406152a03b2, Expanded MD5
-    3759afdf10ac2f55927faf1d395fc8a8), cold-built all 118 Lean 4.35.0 modules, ran kernel replay
-    on all 117 modules declaring constants (six extra declarations checked in module replay only),
-    verified the safe export across six checkers plus nanoda 0.4.32, and passed standard and
-    paranoid comparator checks.
+    Independent source diff confirmed that all 39 focused and 57 expanded theorem, corollary,
+    lemma, proposition, and proof environments are byte-identical across the pre-posting v1.00
+    renders recorded in CLAIM_MAP.tsv/PROOF_STEPS.tsv/AUDIT_NOTES.md (Focused PDF MD5
+    4b0f90c10f9b97cccc8a87f2a46c28b4, Expanded PDF MD5 dc15638ee816723f1a69731f19cc4de0) and the
+    final Zenodo-posted v1.00 PDFs (Focused 10.5281/zenodo.24633634 PDF MD5
+    6bb14efa55a7fd1878fba406152a03b2, Expanded 10.5281/zenodo.24633632 PDF MD5
+    3759afdf10ac2f55927faf1d395fc8a8), whose differences lie in title wording, page-1 Lean
+    footnote wording (no URL changes), abstract prose, introduction/survey/Table 1/bibliography
+    updates ([MS25c, Theorem 2.10]), post-Corollary 1.4 prose and minor unnumbered focused
+    expository remarks, and three figures (fig_survey.tex, fig_mayer_vietoris.tex,
+    fig_matching.tex); cold-built all 118 Lean 4.35.0 modules, ran kernel replay on all 117
+    modules declaring constants (six extra declarations checked in module replay only), verified
+    the safe export across six checkers plus nanoda 0.4.32, and passed standard and paranoid
+    comparator checks.
 alignment:
   namespace: Bresinsky
   statements:
