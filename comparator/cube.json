@@ -1,0 +1,19 @@
+{
+  "challenge_module": "CubeChallenge",
+  "solution_module": "Bresinsky",
+  "theorem_names": [
+    "Bresinsky.cube_setGcd",
+    "Bresinsky.cube_atoms",
+    "Bresinsky.H8_numerical_edim_eight",
+    "Bresinsky.cubeF_not_mem",
+    "Bresinsky.H8_symmetric_frobenius_type",
+    "Bresinsky.exists_presentation_size",
+    "Bresinsky.H8_presentationNumber_lower"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
