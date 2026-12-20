@@ -1,0 +1,54 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.90, >=stealth, font=\footnotesize]
+
+\definecolor{regI}{RGB}{42,157,86}
+\definecolor{regIIa}{RGB}{32,110,168}
+\definecolor{regIIb}{RGB}{198,82,36}
+\definecolor{regNeg}{RGB}{138,79,158}
+
+\fill[regI!16] (0,0) rectangle (10.4, 4.0);
+
+\fill[regIIa!16] (1.35, 4.0) -- (3.75, 4.0) -- (2.30, 1.55) -- (1.92, 2.50) -- cycle;
+
+\fill[regIIa!16] (7.10, 0) -- (10.4, 0) -- (10.4, 0.80) -- (8.85, 2.35) -- (8.25, 2.35) -- cycle;
+
+\fill[regNeg!32] (0, 0) -- (1.15, 0) -- (0, 1.00) -- cycle;
+
+\fill[regIIb!26] (1.15, 0) -- (2.85, 0) -- (1.35, 4.0) -- (0, 4.0) -- (0, 1.00) -- cycle;
+
+\fill[regIIb!26] (7.20, 4.0) -- (10.4, 4.0) -- (10.4, 0.80) -- cycle;
+
+\draw[regNeg!80!black, thick] (1.15, 0) -- (0, 1.00);
+\draw[regIIb!85!black, thick, dashed] (2.85, 0) -- (1.35, 4.0);
+\draw[regIIb!85!black, thick, dashed] (7.20, 4.0) -- (10.4, 0.80);
+
+\draw[regIIa!80!black, densely dotted, thick] (2.30, 1.55) -- (3.75, 4.0);
+\draw[regIIa!80!black, densely dotted, thick] (7.10, 0) -- (8.85, 2.35);
+
+\draw[black, thick] (0, 0) rectangle (10.4, 4.0);
+
+\node[align=center, font=\scriptsize\bfseries, regI!75!black] at (5.05, 2.05) {Case 1a (Regime I)\\[-1pt]{\normalfont $u_1 \in [0, U_1] \setminus (\mathcal{G}_m \cup (U_1-\mathcal{G}_m))$}\\[-1pt]{\normalfont $j \le L \le m+2+j$}};
+
+\node[align=center, font=\tiny, regIIa!85!black] at (2.48, 3.45) {\textbf{1b} ($L<j$)\\[-1pt]Regime II};
+\node[align=center, font=\tiny, regIIa!85!black] at (9.18, 0.62) {\textbf{1c}\\[-1pt]$L>m+2+j$\\[-1pt]Regime II};
+
+\node[align=center, font=\scriptsize, regIIb!85!black] at (1.32, 1.75) {\textbf{Case 3}\\[-1pt]$u_1 \in \mathcal{G}_m$\\[-1pt]{\tiny Regime II}};
+\node[align=center, font=\scriptsize, regIIb!85!black] at (9.42, 3.22) {\textbf{Case 2}\\[-1pt]{\tiny $u_1 \in U_1 - \mathcal{G}_m$}\\[-1pt]{\tiny Regime II}};
+
+\node[font=\tiny\bfseries, regNeg!80!black, anchor=east, align=right] (c4) at (-0.25, 1.20) {Case 4\\[-1pt]($u_1 < 0$)};
+\draw[->, regNeg!80!black, thin] (c4.south east) -- (0.32, 0.40);
+
+\node[below=3pt, font=\scriptsize] at (0, 0) {$-2m$};
+\node[below=3pt, font=\scriptsize] at (1.15, 0) {$0$};
+\node[below=3pt, font=\scriptsize] at (5.40, -0.45) {shift coordinate $s \in \mathcal{I}_m = [-2m,\; 2m^2+3m+2]$ (length $A_m$)};
+\node[below=3pt, font=\scriptsize] at (10.4, 0) {$2m^2+3m+2$};
+
+\node[left=4pt, font=\scriptsize] at (0, 0.14) {$j = 0$};
+\node[left=4pt, font=\scriptsize] at (0, 3.86) {$j = m-1$};
+\node[rotate=90, font=\scriptsize] at (-2.10, 2.10) {block $j \in \{0,\dots,m-1\}$};
+
+\end{tikzpicture}
+\caption{Schematic partition of the complete residue rectangle $\{0,\dots,m-1\} \times \mathcal{I}_m$ modulo $m A_m$ (representing all $m A_m$ residue classes via $j A_m + s$, with $u_1 = s + j(m+1)$) in the One-Shot Symmetry proof for $H_8(m)$. The central bulk is covered by Regime~I pairs $x(L_0, j, u_1) + x(m+2-L_0, m-1-j, U_1 - u_1) = w_{\max}$, while the upper-right gap triangle (Case~2, anchored at the top-right corner $u_1 = U_1$ and disjoint from $j=0$), left gap band (Case~3), negative corner (Case~4, only $j \in \{0,1\}$), and extreme-$L$ wedges (Subcases~1b and~1c) are absorbed by pure Layer-1 Regime~II pairs $x(0, L_1, u) + x(0, 2m - L_1, U_2 - u) = w_{\max}$.}
+\label{fig:symmetry}
+\end{figure}

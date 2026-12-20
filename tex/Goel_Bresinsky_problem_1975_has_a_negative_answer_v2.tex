@@ -1,0 +1,820 @@
+\documentclass[10pt]{amsart}
+\usepackage{amssymb,amsmath,booktabs,array}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=1.5pt, topsep=3pt, parsep=0pt}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.55}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{
+  pdftitle={Bresinsky's problem (1975) has a negative answer},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\kk}{\Bbbk}
+\newcommand{\edim}{\operatorname{edim}}
+\newcommand{\PF}{\operatorname{PF}}
+\newcommand{\Betti}{\operatorname{Betti}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\msg}{\operatorname{msg}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Mcirc}{\mathcal{M}^{\circ}}
+
+\title[Bresinsky's problem (1975) has a negative answer]{Bresinsky's problem (1975) has a negative answer}
+\author{Dave Goel}
+\gdef\fnone{\raggedright Expanded version, with further results~\cite{GoelExp}: \url{https://doi.org/10.5281/zenodo.24633631}\spacefactor=3000 }
+
+\usepackage{xurl}
+\urlstyle{same}
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://github.com/david44hello/paper_bresinsky-1975-problem/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-29, 10:51 UTC} --- v1.00 / first public release (Zenodo / DataCite DOI \& Hexagon \href{https://hexagonmath.org/2611.01354}{2611.01354}): Registered \href{https://doi.org/10.5281/zenodo.24633634}{doi:10.5281/zenodo.24633634} (latest at \href{https://doi.org/10.5281/zenodo.24633633}{doi:10.5281/zenodo.24633633}; full Lean source at tag \texttt{v1.00}, registry snapshot at tag \texttt{v1.02}).
+\item \textbf{2026-12-20, 16:53 UTC} --- v2 (this version; Zenodo draft reserved; front-page wording standardized, mathematics and formalization unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25457788}{doi:10.5281/zenodo.25457788} and GitHub \url{https://github.com/david44hello/paper_bresinsky-1975-problem/tree/v2}
+\end{itemize}}
+\footnotetext[2]{\fnone}
+\footnotetext[3]{\raggedright The main results are verified in Lean 4 using only Lean's three standard axioms, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-30-000031&version=1} (covering 11 selected numerical-semigroup and graded Betti results on tag \texttt{v1.02}). Lean source: \url{https://github.com/david44hello/paper_bresinsky-1975-problem/tree/v1.00/lean} Details: All 46 main and 7 Boolean-cube compared declarations on tag \texttt{v1.00} prove the numerical-semigroup and actual graded Betti number results of Theorems~1.1--1.3, Corollary~1.4 (including $t(S) \le 473$), and Theorem~1.5 (including $S(5) \le 60$) unconditionally using only Lean's three standard axioms with zero custom axioms, while the 11-target Palomar registration is anchored separately to tag \texttt{v1.02}. The $120{,}005$ application via the external type bound $40$, the Kunz Gorenstein criterion, completed-ring and nearly Gorenstein interpretations, and the expanded companion~\cite{GoelExp} lie outside this Lean formalization.\spacefactor=3000 }
+\setcounter{footnote}{3}
+
+\begin{center}
+\footnotesize \href{https://doi.org/10.5281/zenodo.24633634}{First version: November 28, 2026.}\footnotemark[1]\quad This version: December 20, 2026.
+\end{center}
+
+\begin{abstract}
+Fix $e \ge 2$ positive integers $n_1 < \dots < n_e$ with $\gcd(n_1, \dots, n_e) = 1$, none a nonnegative integer sum of the others; the additive monoid $S = \langle n_1, \dots, n_e \rangle \subseteq \N$ of all nonnegative integer combinations is a \emph{numerical semigroup} of embedding dimension $\edim(S) = e$. Its minimal presentation size $\rho(S)$ is the minimum number of basic sum-relations from which all others follow---equivalently, the minimum number of binomial generators of the defining toric ideal of the monomial curve ring $\kk[S] = \kk[t^{n_1}, \dots, t^{n_e}]$. The semigroup $S$ is \emph{symmetric} if every integer $z \in \Z$ satisfies $z \in S \iff F(S) - z \notin S$, where $F(S) = \max(\Z \setminus S)$ is its largest gap (equivalently, $\kk[S]$ is Gorenstein). Setting $S(e) := \sup\{\rho(H) : H \text{ symmetric},\; \edim(H) = e\}$, Bresinsky proved in 1975 that $S(4) = 5$ even though $\rho$ is unbounded for general $4$-generated numerical semigroups, and asked whether $S(e) < \infty$ for every $e$. Every case $e \ge 5$ has remained open for fifty-one years.
+
+We settle Bresinsky's problem in opposite directions across embedding dimensions by self-contained, computer-free proofs. For $e = 8$, we construct an explicit family of symmetric semigroups $H_8(m)$ ($m \ge 2$), with generators forming an affine image of the Boolean cube $\{0, 1\}^3$, satisfying $\rho(H_8(m)) \ge m - 1$; inductive gluing yields symmetric $e$-generated semigroups $H_e(m)$ with $\rho(H_e(m)) \ge m + e - 9 \to \infty$, proving $S(e) = \infty$ for all $e \ge 8$. Along $H_e(m)$, all interior graded Betti numbers $b_i(\kk[H_e(m)])$ ($1 \le i \le e - 2$, the interior syzygy ranks) diverge together over every field $\kk$ while the Cohen--Macaulay type $b_{e-1}$ (the number of pseudo-Frobenius numbers, i.e., gaps $x \notin S$ with $x + n_j \in S$ for each generator $n_j$) stays $1$, refuting both Stamate's (2018) problem and the Moscariello--Sammartano uniform boundedness problem in every interior homological degree for all $e \ge 8$. In contrast, for $e = 5$ an order-theoretic method on minimal relations grouped by generator support yields the quadratic bound $\rho(S) \le 5 + 75\,t(S)^2$ in terms of Cohen--Macaulay type $t(S) \ge 1$. Combined with published type bounds of Moscariello ($t(S) \le 473$ for almost-symmetric semigroups) and Moscariello--Strazzanti ($t(S) \le 40$ for non-almost-symmetric nearly Gorenstein semigroups), this gives $\rho(S) \le 16{,}779{,}680$ across both classes ($\le 120{,}005$ in the latter). Refining the same method in the symmetric case ($t(S) = 1$, where $\rho \le 80$ already follows) gives $S(5) \le 60$ unconditionally, removing Bresinsky's 1979 four-sum hypothesis $n_i + n_j = n_h + n_k$ for four distinct indices and leaving only the dimensions $e \in \{6, 7\}$ open.\footnotemark[2] The main results are verified in Lean.\footnotemark[3]
+\end{abstract}
+
+\section{Introduction}
+
+Fix an integer $e \ge 2$ and let $S = \langle n_1, \dots, n_e \rangle \subseteq \N$ be a numerical semigroup of embedding dimension $\edim(S) = e$, meaning that $n_1 < \dots < n_e$ are positive integers with $\gcd(n_1, \dots, n_e) = 1$ and no generator is a nonnegative integer combination of the others. Two distinct nonnegative integer combinations of $n_1, \dots, n_e$ with the same sum define a relation of $S$, and the cardinality $\rho(S)$ of a minimal presentation of $S$ is the minimum number of relations from which all others follow. Algebraically, over any field $\kk$, $\rho(S)$ equals both the minimum number of binomial generators of the defining toric ideal $I_S \subset R = \kk[x_1, \dots, x_e]$ of the monomial curve ring $\kk[S] = \kk[t^{n_1}, \dots, t^{n_e}] \cong R/I_S$ and the first Betti number $b_1(\kk[S]) = \dim_\kk \Tor_1^R(\kk[S], \kk)$ (equivalently $b_1(\kk[[S]])$ for the completed local ring $\kk[[t^{n_1}, \dots, t^{n_e}]]$). More generally, the Betti numbers $b_i(\kk[S])$ count minimal $i$-th syzygies, and $b_{e-1}(\kk[S]) = t(S)$ is the Cohen--Macaulay type, i.e., the number of pseudo-Frobenius numbers (gaps $x \in \Z \setminus S$ with $x + n_j \in S$ for each generator $n_j$).
+
+\input{figures/fig_survey.tex}
+
+How large can $\rho(S)$ be when the embedding dimension $e$ is fixed? For $e = 3$, Herzog~\cite{H70} proved that $\rho(S) \in \{2, 3\}$, with $\rho(S) = 2$ precisely when $S$ is symmetric. At $e = 4$, Henrik Bresinsky~\cite{B75a,B75b} discovered a striking dichotomy in 1975. For arbitrary $4$-generated numerical semigroups, $\rho(S)$ can be arbitrarily large~\cite{B75b}. Yet if $S$ is \emph{symmetric}---meaning that its largest gap (Frobenius number) $F(S) = \max(\Z \setminus S)$ satisfies $z \in S \iff F(S) - z \notin S$ for all $z \in \Z$, which by Kunz's theorem~\cite{K70} holds precisely when $\kk[S]$ is Gorenstein---then $\rho(S) \in \{3, 5\}$~\cite{B75a}. Defining
+\[
+S(e) := \sup\bigl\{\rho(H) : H \text{ is a symmetric numerical semigroup with } \edim(H) = e\bigr\},
+\]
+we thus have $S(3) = 2$ and $S(4) = 5$.
+
+\emph{Bresinsky's problem}~\cite{B75a} asks whether $S(e) < \infty$ for every integer $e \ge 2$. Despite fifty-one years of research, every dimension $e \ge 5$ remained open; in their standard open-problems survey~\cite[Section~4, Problem~17]{MS25b}, Moscariello and Sammartano describe it as ``arguably the oldest open problem in the theory of numerical semigroups.'' Part of its difficulty is that Gorenstein symmetry alone cannot force a bound: by the Buchsbaum--Eisenbud structure theorem~\cite{BE77}, general codimension-$3$ Gorenstein rings admit Betti vectors $(1, 2k+1, 2k+1, 1)$ for arbitrarily large $k$, so any bound on $S(e)$ must exploit the additive arithmetic of numerical semigroups rather than homological algebra alone.
+
+Over the past half-century, partial progress appeared only under extra algebraic hypotheses or in $e = 4$:
+\begin{itemize}
+\item For a symmetric $e = 5$ semigroup $H$ satisfying the special four-sum condition $n_i + n_j = n_h + n_k$ for four distinct indices, Bresinsky~\cite{B79} proved $\rho(H) \le 13$ and exhibited examples achieving equality, giving $S(5) \ge 13$.
+\item For arbitrary $e = 4$ semigroups of Cohen--Macaulay type $t(S)$, Bresinsky~\cite{B88} proved $\rho(S) \le 4 + 9\,t(S)$; very recently, Chomicz~\cite{C26} sharpened this to $t(S) - 11 \le \rho(S) \le 4\,t(S) + 5$, settling Moscariello and Sammartano's Problem~25 and establishing uniform boundedness of all Betti numbers at $e = 4$.
+\item For almost-symmetric numerical semigroups (defined in Section~\ref{sec:prelim}) at $e = 4$, Eto~\cite{E17} and Herzog--Watanabe~\cite{HW19} proved $\rho(S) \le 7$ (bounding all Betti numbers alongside $t(S) \le 3$); for nearly Gorenstein semigroups at $e = 4$, Moscariello--Strazzanti~\cite{MS21} proved $t(S) \le 3$, which combined with Bresinsky's bound~\cite{B88} yields bounded Betti numbers at $e = 4$. At $e = 5$, Moscariello~\cite{M23} proved $t(S) \le 473$ for almost-symmetric semigroups and Moscariello--Strazzanti~\cite[Theorem~2.10]{MS25c} proved $t(S) \le 40$ for non-almost-symmetric nearly Gorenstein semigroups (bounding $t(S) \le 473$ across both classes). This left boundedness of $\rho(S)$, $b_2$, and $b_3$ open for both classes at $e = 5$ and all Betti numbers open for both classes at $e \ge 6$ (Stamate's problem~\cite[Question~3.7]{S18}, listed as Problem~22 in~\cite{MS25b}).
+\end{itemize}
+More broadly, Moscariello and Sammartano~\cite[Section~6, Problem~24]{MS25b} asked whether for every family $\mathcal{F}$ of numerical semigroups of fixed embedding dimension $e$, the suprema $B_i(\mathcal{F}) := \sup\{b_i(\kk[S]) : S \in \mathcal{F}\}$ ($1 \le i \le e - 1$) are either all finite or all infinite.
+
+In this paper we resolve Bresinsky's problem in opposite directions across embedding dimensions---positively at $e = 5$ and negatively for all $e \ge 8$---and simultaneously refute Problems~22 and~24 in every interior homological degree for all $e \ge 8$. Figure~\ref{fig:survey} and Table~\ref{tab:summary} summarize the landscape before and after our results.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.25cm}>{\raggedright\arraybackslash}p{4.05cm}>{\raggedright\arraybackslash}p{4.95cm}l@{}}
+\toprule
+\textbf{Problem / Regime} & \textbf{Best Known Before} & \textbf{This Paper} & \textbf{Status} \\
+\midrule
+Bresinsky $S(e)$, $e \in \{3, 4\}$ & $S(3) = 2$~\cite{H70},\; $S(4) = 5$~\cite{B75a} & --- & Known \\
+Bresinsky $S(5)$ (Prob.~17) & Open ($S(5) \ge 13$; $\le 13$ with $4$-sum only~\cite{B79}) & $S(5) \le 60$ (so $13 \le S(5) \le 60$) & \textbf{HOLDS} \\
+Bresinsky $S(e)$, $e \ge 8$ (Prob.~17) & Open for all $e \ge 8$ & $S(e) = \infty$ ($\rho(H_e(m)) \ge m+e-9$) & \textbf{FAILS} \\
+Uniform bdd.\ $e = 5$ (Prob.~24, $t \Rightarrow \rho$) & No bound known & $\rho(S) \le 5 + 75\,t^2$ (all $t \ge 1$) & \textbf{PARTIAL} ($t \Rightarrow \rho$) \\
+Almost-sym.\ / n.\ Gor.\ $e = 5$ (Prob.~22) & $t \le 473$~\cite{M23} ($\le 40$ non-a.-s.~\cite{MS25c}); $\rho$ open & $\rho(S) \le 16{,}779{,}680$ ($\le 120{,}005$ non-a.-s., $i=1$, Thm.~\ref{thm:e5quad} +~\cite{M23,MS25c}) & \textbf{PARTIAL} ($i=1$) \\
+Almost-sym.\ / n.\ Gor.\ $e \ge 8$ (Prob.~22) & Open for all $e \ge 8$, all $i$ & $b_i(\kk[H_e(m)]) \ge m-3 \to \infty$ ($\forall\, 1 \le i \le e-2$) & \textbf{FAILS} ($1 \le i \le e-2$) \\
+Uniform bdd.\ $e \ge 8$ (Prob.~24) & Open for all $e \ge 8$ & $B_{e-1}=1 < \infty$, every $B_i = \infty$ ($1 \le i \le e-2$) & \textbf{FAILS} \\
+Bresinsky $S(e)$, $e \in \{6, 7\}$ & Open & Remaining open dimensions & Open \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{Comparison of prior results and the theorems proved in this paper across embedding dimensions $e$ and Problems~17, 22, and 24 of~\cite{MS25b}. Theorems~\ref{thm:S8}, \ref{thm:allbetti}, \ref{thm:e5quad}, and~\ref{thm:S5_60} are self-contained and computer-free; Row~5 combines Theorem~\ref{thm:e5quad} with Moscariello's $t(S) \le 473$~\cite[Remark~17]{M23} and Moscariello--Strazzanti's $t(S) \le 40$~\cite[Theorem~2.10]{MS25c}. In Row~6, type boundedness ($i = e - 1$) remains open.}
+\label{tab:summary}
+\end{table}
+
+\subsection*{Main results}
+
+Our first theorem refutes Bresinsky's problem for all embedding dimensions $e \ge 8$ via an explicit $8$-generated Boolean-cube construction lifted by gluing.
+
+\begin{theorem}[Negative resolution of Bresinsky's problem for all $e \ge 8$]\label{thm:S8}
+For every integer $m \ge 2$, let $a_m := m(m+1)(2m+3)$ and $D_m := 2(m+1)^2$. Define the $8$-generated submonoid $H_8(m) \subseteq \N$ whose generators form an affine image of the three-dimensional Boolean cube $\{0, 1\}^3$:
+\[
+H_8(m) := \Bigl\langle a_m + \epsilon_1 m + \epsilon_2(m+1) + \epsilon_3 D_m \;\Big|\; (\epsilon_1, \epsilon_2, \epsilon_3) \in \{0, 1\}^3 \Bigr\rangle.
+\]
+Then for every $m \ge 2$:
+\begin{enumerate}
+\item $H_8(m)$ is a numerical semigroup of exact embedding dimension $\edim(H_8(m)) = 8$;
+\item $H_8(m)$ is symmetric ($t(H_8(m)) = 1$) with Frobenius number
+\[
+F(H_8(m)) = 4m^4 + 12m^3 + 11m^2 + m - 1;
+\]
+\item its minimal presentation cardinality satisfies $\rho(H_8(m)) \ge m - 1$.
+\end{enumerate}
+Moreover, inductively defining $H_{e+1}(m) := 2 H_e(m) + \N d_e(m)$ for $e \ge 8$ with $d_8(m) := 2a_m + 2m + 1$ and $d_{e+1}(m) := 2 \min(H_e(m) \setminus \{0\}) + d_e(m)$ produces for every $e \ge 8$ a family $\{H_e(m)\}_{m \ge 2}$ of symmetric numerical semigroups with $\edim(H_e(m)) = e$ and $\rho(H_e(m)) = \rho(H_8(m)) + (e - 8) \ge m + e - 9$. In particular, $S(e) = \infty$ for every $e \ge 8$.
+\end{theorem}
+
+The same family $H_e(m)$ exhibits simultaneous divergence of \emph{every} interior Betti number over every field $\kk$, settling both Stamate's Problem~22 and the Moscariello--Sammartano Uniform Boundedness Problem~24 in every homological degree $1 \le i \le e - 2$ for all $e \ge 8$.
+
+\begin{theorem}[Simultaneous divergence of all interior Betti numbers for $e \ge 8$]\label{thm:allbetti}
+Let $\kk$ be an arbitrary field, and let $H_e(m)$ ($e \ge 8$, $m \ge 2$) be the symmetric family of Theorem~\ref{thm:S8}. Then:
+\begin{enumerate}
+\item For $H_8(m)$, the Betti numbers satisfy $b_0 = b_7 = 1$, $b_i = b_{7-i}$ for $0 \le i \le 7$, with $b_1(\kk[H_8(m)]) \ge m - 1$, $b_2(\kk[H_8(m)]) \ge m - 2$, and $b_3(\kk[H_8(m)]) \ge m - 3$.
+\item For every $e \ge 8$ and $0 \le i \le e - 1$,
+\[
+b_i(\kk[H_e(m)]) = \sum_{j=0}^{e-8} \binom{e-8}{j}\, b_{i-j}(\kk[H_8(m)])
+\]
+(with $b_k := 0$ outside $[0, 7]$). Consequently, for every $e \ge 8$ and every interior homological degree $1 \le i \le e - 2$,
+\[
+b_i(\kk[H_e(m)]) \ge m - 3 \xrightarrow{\;m \to \infty\;} \infty,
+\]
+while $b_0(\kk[H_e(m)]) = b_{e-1}(\kk[H_e(m)]) = 1$.
+\end{enumerate}
+In particular, for every $e \ge 8$, both Stamate's Problem~22 and the Moscariello--Sammartano Uniform Boundedness Problem~24 have negative answers in every interior homological degree $1 \le i \le e - 2$.
+\end{theorem}
+
+In sharp contrast to $e \ge 8$, our next two theorems establish affirmative finiteness in the first open dimension $e = 5$, not merely for symmetric semigroups but for \emph{all} $5$-generated numerical semigroups of bounded Cohen--Macaulay type.
+
+\begin{theorem}[Quadratic type-to-presentation bound in embedding dimension $5$]\label{thm:e5quad}
+For every numerical semigroup $S = \langle n_1, n_2, n_3, n_4, n_5 \rangle$ of embedding dimension $5$ and Cohen--Macaulay type $t = t(S) \ge 1$,
+\[
+\rho(S) \le 5 + 75\, t^2.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:e5quad} immediately yields two consequences in embedding dimension $5$:
+\begin{corollary}\label{cor:e5cor}
+Let $S$ be a numerical semigroup of embedding dimension $5$.
+\begin{enumerate}
+\item \emph{(Almost-symmetric $e = 5$, Problem~22 for $i = 1$.)} If $S$ is almost symmetric, then $\rho(S) \le 5 + 75 \cdot 473^2 = 16{,}779{,}680$.
+\item \emph{(Uniform boundedness $t \Rightarrow \rho$ at $e = 5$, Problem~24.)} For any family $\mathcal{F}$ of $5$-generated numerical semigroups, $\sup_{S \in \mathcal{F}} t(S) < \infty$ implies $\sup_{S \in \mathcal{F}} \rho(S) < \infty$.
+\end{enumerate}
+\end{corollary}
+
+Combining Theorem~\ref{thm:e5quad} with the published bound $t(S) \le 40$ of Moscariello and Strazzanti~\cite[Theorem~2.10]{MS25c} for non-almost-symmetric nearly Gorenstein $5$-generated semigroups likewise gives $\rho(S) \le 5 + 75 \cdot 40^2 = 120{,}005$ in that subclass (hence $\rho(S) \le 16{,}779{,}680$ across all nearly Gorenstein $5$-generated semigroups, settling Problem~22 for $i = 1$ in both classes at $e = 5$). At $t = 1$, Theorem~\ref{thm:e5quad} already gives $S(5) \le 80$ unconditionally. Refining the same order-theoretic framework yields an improved symmetric bound.
+
+\begin{theorem}[Computer-free symmetric bound $S(5) \le 60$]\label{thm:S5_60}
+Every symmetric numerical semigroup $H$ of embedding dimension $5$ satisfies
+\[
+\rho(H) \le 60.
+\]
+Consequently, over any field $\kk$, every Gorenstein monomial curve ring $\kk[H]$ of embedding dimension $5$ has Betti numbers $(1, \rho(H), 2\rho(H) - 2, \rho(H), 1)$ satisfying $b_1 = b_3 \le 60$ and $b_2 \le 118$.
+\end{theorem}
+
+\begin{remark}
+In the expanded version~\cite{GoelExp}, we determine the complete minimal presentation of $H_8(m)$ and $H_e(m)$, proving $\rho(H_8(m)) = 10m + 9$ and $\rho(H_e(m)) = 10m + e + 1$ for all $e \ge 8$ and $m \ge 2$ (\cite[Section~7]{GoelExp}), and we combine the local partition bounds of Section~\ref{sec:S5_60} with two computer-certified global partition-count exclusions to sharpen the symmetric $e = 5$ upper bound further to $S(5) \le 41$ (\cite[Section~8]{GoelExp}). Every proof of Theorems~\ref{thm:S8}, \ref{thm:allbetti}, \ref{thm:e5quad}, and~\ref{thm:S5_60} in the present focused version is self-contained and computer-free; Corollary~\ref{cor:e5cor}(1) imports Moscariello's bound $t(S) \le 473$ from~\cite[Remark~17]{M23}.
+\end{remark}
+
+\subsection*{Organization and proof ideas}
+Section~\ref{sec:prelim} recalls the standard facts on Betti graphs, divisor complexes, symmetry, and gluing. Section~\ref{sec:S8} proves Theorem~\ref{thm:S8}: symmetry of $H_8(m)$ is established in one shot by pairing every residue class modulo the smallest generator $a_m$ to $F + a_m$ via two explicit representation regimes, while $\rho(H_8(m)) \ge m - 1$ follows directly from Euclidean division modulo $D_m$. Section~\ref{sec:allbetti} proves Theorem~\ref{thm:allbetti} by computing the exact fibers of two explicit families of degrees in $H_8(m)$ whose divisor complexes decompose into two contractible cones intersecting in $S^0$ and the $4$-cycle $C_4$, respectively. Section~\ref{sec:e5quad} develops a mixed-union absorption method combining $(2, 2)$ and $(2, 3)$ Betti elements and proves Theorem~\ref{thm:e5quad} and Corollary~\ref{cor:e5cor} via an explicit $10$-element cyclic matching of support partitions. Section~\ref{sec:S5_60} sharpens the same mixed-union and both-sides order inequalities to prove Theorem~\ref{thm:S5_60}. Section~\ref{sec:discussion} discusses the resulting picture and the remaining open dimensions $e \in \{6, 7\}$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We collect standard definitions and facts from~\cite{RGS09,MS25b}. Let $S = \langle n_1, \dots, n_e \rangle \subseteq \N$ be a numerical semigroup with minimal generating set $\msg(S) = \{n_1, \dots, n_e\}$ ($n_1 < \dots < n_e$, $\gcd(n_1, \dots, n_e) = 1$, and $e = \edim(S) \ge 2$). Since $S \ne \N$, its Frobenius number $F(S) := \max(\Z \setminus S)$ is positive. The set of \emph{pseudo-Frobenius numbers} of $S$ is
+\[
+\PF(S) := \{x \in \Z \setminus S : x + s \in S \text{ for all } s \in S \setminus \{0\}\},
+\]
+and the \emph{Cohen--Macaulay type} of $S$ is $t(S) := |\PF(S)| \ge 1$. For every $x \in \Z \setminus S$, taking $s \in S$ maximal with $x + s \notin S$ produces $f := x + s \in \PF(S)$ with $f - x = s \in S$. A numerical semigroup $S$ is \emph{symmetric} if $z \in S \iff F(S) - z \notin S$ for every $z \in \Z$, which is equivalent to $\PF(S) = \{F(S)\}$ (i.e., $t(S) = 1$) and, by Kunz's theorem~\cite{K70}, to $\kk[S]$ (equivalently $\kk[[S]]$) being Gorenstein. Two standard generalizations appear in Problem~22: $S$ is \emph{almost symmetric} if every $z \in \Z \setminus S$ satisfies either $F(S) - z \in S$ or both $z$ and $F(S) - z$ lie in $\PF(S)$, and $S$ is \emph{nearly Gorenstein} if the trace ideal of the canonical module of $\kk[S]$ contains the homogeneous maximal ideal of $\kk[S]$~\cite{MS21,MS25b}; every symmetric numerical semigroup is both almost symmetric and nearly Gorenstein.
+
+For $h \in S \setminus \{0\}$, let $Z(h) := \{x \in \N^e : \sum_{i=1}^e x_i n_i = h\}$ be the set of factorizations of $h$, and for $x \in Z(h)$ write $\supp(x) := \{i \in \{1, \dots, e\} : x_i > 0\}$. We use three combinatorial objects attached to $h \in S \setminus \{0\}$ (with $\Delta_0 := \{\emptyset\}$):
+\begin{itemize}
+\item The \emph{factorization graph} $\nabla_h$ has vertex set $Z(h)$, with an edge between $x, y \in Z(h)$ whenever $\supp(x) \cap \supp(y) \ne \emptyset$.
+\item The \emph{Rosales} (or \emph{generator}) \emph{graph} $G_h$ has vertex set $V_h := \{i \in \{1, \dots, e\} : h - n_i \in S\}$, with an edge $i \sim j$ whenever $h - n_i - n_j \in S$.
+\item The \emph{squarefree divisor complex} is the abstract simplicial complex
+\[
+\Delta_h := \Bigl\{ I \subseteq \{1, \dots, e\} : h - \sum_{i \in I} n_i \in S \Bigr\}
+\]
+(which contains $\emptyset$ since $h \in S$).
+\end{itemize}
+For every $h \in S \setminus \{0\}$, every $x \in Z(h)$ has nonempty support forming a clique in $G_h$, and every vertex or edge of $G_h$ extends to a factorization in $Z(h)$. Thus $\nabla_h$, $G_h$, and the $1$-skeleton of $\Delta_h$ have canonically bijective connected components; write $c(h)$ for their common number of connected components. By Rosales's theorem~\cite{R96} (see~\cite[Chapter~8]{RGS09}), $h \in S \setminus \{0\}$ is a \emph{Betti element} ($h \in \Betti(S)$) if and only if $c(h) \ge 2$, and the cardinality of every minimal presentation of $S$ is
+\begin{equation}\label{eq:rosales}
+\rho(S) = \sum_{h \in \Betti(S)} \bigl(c(h) - 1\bigr).
+\end{equation}
+More generally, over any field $\kk$, let $R = \kk[x_1, \dots, x_e]$ with $S$-grading $\deg(x_i) = n_i$, and let $\beta_{i, h}(\kk[S]) := \dim_\kk \Tor_i^R(\kk[S], \kk)_h$ and $b_i(\kk[S]) := \sum_{h \in S} \beta_{i, h}(\kk[S])$ ($0 \le i \le e - 1$). By the Campillo--Marijuán and Bruns--Herzog formula~\cite{CM91,BH97}, for every $h \in S$ and every $i \ge 1$,
+\begin{equation}\label{eq:cmbh}
+\beta_{i, h}(\kk[S]) = \dim_\kk \widetilde{H}_{i-1}(\Delta_h; \kk),
+\end{equation}
+where $\widetilde{H}_{i-1}$ denotes reduced simplicial homology over $\kk$. In particular, $b_1(\kk[S]) = \rho(S)$ and $b_{e-1}(\kk[S]) = t(S)$; by flatness of completion, $b_i(\kk[S]) = b_i(\kk[[S]])$. When $H$ is symmetric, $\kk[H]$ is a $1$-dimensional Gorenstein domain of codimension $e - 1$, so its minimal graded free $R$-resolution is self-dual, giving $b_i(\kk[H]) = b_{e-1-i}(\kk[H])$ for $0 \le i \le e - 1$.
+
+Finally, if $H$ is a numerical semigroup and $d \in H \setminus (\{0\} \cup \msg(H))$ is odd, then $H' := 2H + \N d$ is a \emph{gluing} of $H$ and $\N$~\cite{D76,R97}. By~\cite[Chapters~8--9]{RGS09} and~\cite{D76,R97}, $H'$ is symmetric whenever $H$ is symmetric, $\rho(H') = \rho(H) + 1$, and the defining ideal of $\kk[H']$ in $R' = R[z]$ is $I_{H'} = I_H R' + (z^2 - M)$, where $M \in R$ is any monomial of degree $d$ in $H$.
+
+\section{Negative Resolution of Bresinsky's Problem for All $e \ge 8$}\label{sec:S8}
+
+Fix an integer $m \ge 2$, and set
+\[
+A_m := (m+1)(2m+3) = 2m^2 + 5m + 3, \qquad a_m := m A_m, \qquad D_m := 2(m+1)^2 = A_m - (m+1).
+\]
+Notice the fundamental identity $a_m = m D_m + m(m+1)$. Let $W_m := \{0, m, m+1, 2m+1\}$. Indexing the eight vertices of $\{0, 1\}^3$ by $i = \epsilon_1 + 2\epsilon_2 + 4\epsilon_3 \in \{0, \dots, 7\}$, the generators of $H_8(m)$ are
+\begin{align*}
+g_0 &= a_m, & g_1 &= a_m + m, & g_2 &= a_m + m + 1, & g_3 &= a_m + 2m + 1,\\
+g_4 &= a_m + D_m, & g_5 &= a_m + D_m + m, & g_6 &= a_m + D_m + m + 1, & g_7 &= a_m + D_m + 2m + 1.
+\end{align*}
+Since $D_m = 2m^2 + 4m + 2 > 2m + 1$, we have $g_0 < g_1 < \dots < g_7$. Figure~\ref{fig:cube} illustrates this affine Boolean cube of generators and the disjoint supports of the Betti witnesses $b_k(m)$ constructed in Subsection~\ref{subsec:S8_rho}.
+
+\input{figures/fig_cube.tex}
+
+\subsection{Coprimality and exact embedding dimension}
+Since $g_2 - g_1 = 1$, we have $\gcd(H_8(m)) = 1$. Moreover, for all $m \ge 2$,
+\[
+2g_0 - g_7 = a_m - D_m - (2m+1) = 2m^3 + 3m(m - 1) - 3 \ge 16 + 6 - 3 > 0.
+\]
+Hence $g_7 < 2g_0$, so no generator can be expressed as a sum of two or more generators. Thus $\msg(H_8(m)) = \{g_0, \dots, g_7\}$ and $\edim(H_8(m)) = 8$, proving part~(1) of Theorem~\ref{thm:S8}.
+
+\subsection{Sumset lemmas for $W_m = \{0, m, m+1, 2m+1\}$}
+For each integer $L \ge 0$, let $L \cdot W_m := \{\mu_1 m + \mu_2(m+1) + \mu_3(2m+1) : \mu_j \in \N,\; \mu_0 + \mu_1 + \mu_2 + \mu_3 = L\}$. Clearly $L \cdot W_m \subseteq (L+1) \cdot W_m$ (as $0 \in W_m$), and swapping $(\mu_0, \mu_1) \leftrightarrow (\mu_3, \mu_2)$ gives the symmetry $L \cdot W_m = L(2m+1) - L \cdot W_m$. Define the \emph{gap triangle}
+\[
+\mathcal{G}_m := \bigl\{ \alpha m + \beta : 0 \le \alpha \le m - 2,\;\; \alpha + 1 \le \beta \le m - 1 \bigr\} \subseteq [1,\; m^2 - m - 1].
+\]
+
+\begin{lemma}\label{lem:sumset}
+Let $m \ge 2$ and $L \ge 0$.
+\begin{enumerate}
+\item An integer $u$ lies in $L \cdot W_m$ if and only if $u = qm + s$ for integers $q, s$ with $0 \le q \le 2L$ and $\max(0, q - L) \le s \le \min(q, L)$.
+\item If $x = Qm + R$ for integers $0 \le R \le Q$, then $x \notin \mathcal{G}_m$. In particular, $L \cdot W_m \cap \mathcal{G}_m = \emptyset$ and $L \cdot W_m \cap (L(2m+1) - \mathcal{G}_m) = \emptyset$.
+\item For every $L \ge m$, $L \cdot W_m = [0, L(2m+1)] \setminus \bigl(\mathcal{G}_m \cup (L(2m+1) - \mathcal{G}_m)\bigr)$.
+\item For every $v \in [0, m^2 - m - 1]$, $v \in \mathcal{G}_m \iff (m^2 - m - 1) - v \notin \mathcal{G}_m$.
+\item If $u \in L \cdot W_m$ with $0 \le L \le m - 1$, then $(2m^2 - 1) - u \notin \mathcal{G}_m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Given $\mu_0 + \mu_1 + \mu_2 + \mu_3 = L$, set $q = \mu_1 + \mu_2 + 2\mu_3$ and $s = \mu_2 + \mu_3$. Conversely, given $(q, s)$ in the stated range, set $\mu_3 = \max(0, q - L)$, $\mu_2 = s - \mu_3$, $\mu_1 = q - s - \mu_3$, and $\mu_0 = L - \mu_1 - \mu_2 - \mu_3$; all four are nonnegative integers summing to $L$.
+
+(2) Suppose $Qm + R = \alpha m + \beta \in \mathcal{G}_m$ with $0 \le R \le Q$. Since $R \equiv \beta \pmod m$ and $R \ge 0$ while $0 \le \beta \le m - 1$, we have $R \ge \beta$, whence $Qm = \alpha m + \beta - R \le \alpha m$, so $Q \le \alpha < \beta \le R$, contradicting $R \le Q$. The second assertion follows from (1) and the reflection $u \mapsto L(2m+1) - u$.
+
+(3) One inclusion holds by (2). For the converse, take $u \in [0, L(2m+1)] \setminus (\mathcal{G}_m \cup (L(2m+1) - \mathcal{G}_m))$ with $L \ge m$. By reflection $u \mapsto L(2m+1) - u$, assume $u \le Lm + L/2$, and write $u = qm + s$ with $0 \le s \le m - 1$. If $q \le L$, then $s \le q$ holds automatically when $q \ge m - 1$ and follows from $u \notin \mathcal{G}_m$ when $q \le m - 2$; since $q - L \le 0 \le s$, (1) holds. If $q > L$, let $r \ge 0$ be minimal such that $s + r(m+1) \ge q - L$. If $r = 0$, then $0 \le s \le m - 1 < L < q < 2L$ (as $u \le Lm + L/2$), so $(q, s)$ satisfies (1). If $r \ge 1$, minimality gives $r(m+1) \le q - L - s + m$. Setting $q' = q - r$ and $s' = s + rm$, we have $u = q'm + s'$, $s' \ge q' - L$, $q' - s' = q - s - r(m+1) \ge L - m \ge 0$, and
+\[
+(m+1)s' \le (m+1)s + m(q - L - s + m) = u - mL + m^2 \le \frac{L}{2} + m^2 < (m+1)L
+\]
+since $(m + \tfrac{1}{2})L \ge m^2 + \tfrac{1}{2}m > m^2$ for $L \ge m$. Thus $s' \le L$, and (1) gives $u \in L \cdot W_m$.
+
+(4) Writing $v = \alpha m + \beta$ with $0 \le \alpha \le m - 2$ and $0 \le \beta \le m - 1$, we have $(m^2 - m - 1) - v = (m - 2 - \alpha)m + (m - 1 - \beta)$, which lies in $\mathcal{G}_m$ iff $m - 1 - \beta \ge m - 1 - \alpha$, i.e., $\beta \le \alpha$, i.e., $v \notin \mathcal{G}_m$.
+
+(5) If $(2m^2 - 1) - u = \alpha m + \beta \in \mathcal{G}_m$, then $u = (2m - 1 - \alpha)m + (m - 1 - \beta)$. Writing $u = q'm + s'$ via (1) gives $0 \le s' \le L \le m - 1 < m$, so uniqueness of Euclidean division by $m$ forces $q' = 2m - 1 - \alpha$ and $s' = m - 1 - \beta$. Hence $L \ge q' - s' = m + (\beta - \alpha) \ge m + 1$, contradicting $L \le m - 1$.
+\end{proof}
+
+\begin{lemma}[Exact $(2m+1)$-residue decomposition]\label{lem:Dm}
+Let $\mathcal{D}_m := \{c(m+1) : 0 \le c \le m\} \cup \{qm : 1 \le q \le m\} \subseteq [0, m(m+1)]$. Then $\mathcal{D}_m$ is a complete residue system modulo $2m + 1$ invariant under $d_1 \mapsto m(m+1) - d_1$. Moreover, for every integer $u \ge 0$ with $u \notin \mathcal{G}_m$, the unique integer $L$ with $d_1 := L(2m+1) - u \in \mathcal{D}_m$ satisfies $L \ge 0$ and $u \in L \cdot W_m$.
+\end{lemma}
+
+\begin{proof}
+Since $\gcd(2, 2m+1) = 1$ and multiplying $\mathcal{D}_m$ by $2$ modulo $2m + 1$ yields $\{0, 1, \dots, m\} \cup \{-1, -2, \dots, -m\}$, $\mathcal{D}_m$ is a complete residue system modulo $2m + 1$; invariance under $d_1 \mapsto m(m+1) - d_1$ is immediate since $m(m+1) - c(m+1) = (m-c)(m+1)$ for $0 \le c \le m$ and $m(m+1) - qm = (m+1-q)m$ for $1 \le q \le m$. Clearly $L(2m+1) = u + d_1 \ge 0$ forces $L \ge 0$.
+\begin{itemize}
+\item If $d_1 = c(m+1)$ ($0 \le c \le m$): when $c \le L$, $u = (L - c)(2m+1) + cm \in L \cdot W_m$. If $c > L$, then $0 \le L < c \le m$, so $\beta := m + L - c \in [0, m - 1]$ and $u = \alpha m + \beta \ge 0$ with $\alpha := 2L - c - 1 \ge 0$ (as $\beta < m$). Then $\alpha \le L - 2 \le m - 3$ and $\alpha + 1 = 2L - c \le \beta$, giving $u \in \mathcal{G}_m$, contradiction.
+\item If $d_1 = qm$ ($1 \le q \le m$): when $q \le L$, $u = (L - q)(2m+1) + q(m+1) \in L \cdot W_m$. If $q > L$, then $0 \le L < q \le m$, so $u = \alpha m + L \ge 0$ with $L \in [0, m - 1]$ forces $\alpha := 2L - q \ge 0$, $\alpha \le L - 1 \le m - 2$, and $\alpha + 1 \le L$, giving $u \in \mathcal{G}_m$, contradiction. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Symmetry and exact Frobenius number of $H_8(m)$}
+
+We use the following elementary criterion.
+
+\begin{lemma}[One-Shot Symmetry Criterion]\label{lem:oneshot}
+Let $H \subseteq \N$ be a numerical semigroup containing a positive element $g_0$, and suppose $w_{\max} \in H$ satisfies:
+\begin{enumerate}
+\item[(i)] $F := w_{\max} - g_0 \notin H$;
+\item[(ii)] for every residue class modulo $g_0$, there exist $w, w' \in H$ with $w$ in that residue class and $w + w' = w_{\max}$.
+\end{enumerate}
+Then $H$ is symmetric with exact Frobenius number $F(H) = F$.
+\end{lemma}
+
+\begin{proof}
+Let $z \in \Z \setminus H$. By (ii), pick $w, w' \in H$ with $w \equiv z \pmod{g_0}$ and $w + w' = w_{\max}$. Since $w \in H$ and $z \notin H$, we cannot have $z \ge w$ (else $z = w + j g_0 \in H$), so $w - g_0 - z = k g_0$ for some integer $k \ge 0$. Hence $F - z = (w_{\max} - g_0) - z = w' + k g_0 \in H$. In particular, no $z > F$ can lie outside $H$ (else $F - z < 0$ would lie in $H \subseteq \N$). Together with (i), this gives $F(H) = F$, and for every $z \in \Z$ at most one of $z, F - z$ lies in $H$ (since $F \notin H$), proving symmetry.
+\end{proof}
+
+Set $F := (2m^2 + m) A_m - (2m+1) = 4m^4 + 12m^3 + 11m^2 + m - 1$ and $w_{\max} := F + g_0 = 2m(m+1) A_m - (2m+1)$. Every element of $H_8(m)$ has the form
+\[
+x(L_0, L_1, u) := \bigl(m L_0 + (m+1) L_1\bigr) A_m + \bigl(u - L_1(m+1)\bigr), \qquad L_0, L_1 \in \N,\quad u \in (L_0 + L_1) \cdot W_m,
+\]
+since $g_i = m A_m + w$ on Layer~0 and $g_{i+4} = (m+1) A_m + (w - m - 1)$ on Layer~1 for $w \in W_m$.
+
+\begin{lemma}\label{lem:Fnotin}
+$F \notin H_8(m)$.
+\end{lemma}
+
+\begin{proof}
+Suppose $F = x(L_0, L_1, u)$ with $L_0, L_1 \in \N$, $L := L_0 + L_1$, and $u \in L \cdot W_m$. Define $k := (2m^2 + m) - (mL + L_1) \in \Z$, so
+\[
+mL + L_1 = 2m^2 + m - k, \qquad u = k A_m - (2m+1) + L_1(m+1).
+\]
+We exclude every integer $k$:
+\begin{itemize}
+\item $k \le -1$: Since $(m+1)L_1 \le mL + L_1 = 2m^2 + m - k$, we have $u \le k(2m^2+5m+3) + (2m^2 - m - 1 - k) = 2(k+1)m^2 + (5k-1)m + (2k-1) < 0$, impossible.
+\item $k \ge 2$: From $mL \le 2m^2 + m - k < 2m^2 + m$, we have $L \le 2m$, hence $L(2m+1) \le 4m^2 + 2m < 4m^2 + 8m + 5 \le 2 A_m - (2m+1) \le u$, impossible.
+\item $k = 1$: Here $mL + L_1 = 2m^2 + m - 1$, so $L_1 = qm + (m - 1)$, $L = 2m - q$, and $L_0 = (1 - q)(m+1) \ge 0$, forcing $q \in \{0, 1\}$. For $q = 1$, $u = 4m^2 + 4m + 1 > 4m^2 - 1 = L(2m+1)$, impossible. For $q = 0$, $L = 2m$ and $L(2m+1) - u = m^2 - m - 1 \in \mathcal{G}_m$, contradicting Lemma~\ref{lem:sumset}(2).
+\item $k = 0$: Here $mL + L_1 = 2m^2 + m$, so $L_1 = qm$, $L = 2m + 1 - q$, and $L_0 = (2 - q)m + 1 - q \ge 0$, forcing $q \in \{0, 1\}$. For $q = 0$, $u = -(2m+1) < 0$, impossible. For $q = 1$, $u = m^2 - m - 1 \in \mathcal{G}_m$, contradicting Lemma~\ref{lem:sumset}(2). \qedhere
+\end{itemize}
+\end{proof}
+
+Next we verify condition~(ii) of Lemma~\ref{lem:oneshot} modulo $g_0 = m A_m$. Because $\mathcal{I}_m := [-2m,\, 2m^2 + 3m + 2]$ is a contiguous integer interval of length $2m^2 + 5m + 3 = A_m$, the integers $j A_m + s$ for $(j, s) \in \{0, 1, \dots, m - 1\} \times \mathcal{I}_m$ form the contiguous interval $[-2m,\, m A_m - 2m - 1]$, and hence a complete residue system modulo $m A_m$. Set $U_1 := 3m^2 + 3m + 1$ and $U_2 := 2m^2 - 1$, and note two exact summation identities to $w_{\max}$:
+\begin{itemize}
+\item \textbf{Regime~I:} For $L_0 \in [0, m+2]$, $j \in [0, m-1]$, $u \in (L_0 + j) \cdot W_m$, and $U_1 - u \in (2m + 1 - L_0 - j) \cdot W_m$,
+\[
+w = x(L_0, j, u), \qquad w' = x(m + 2 - L_0,\; m - 1 - j,\; U_1 - u) \implies w + w' = w_{\max}.
+\]
+\item \textbf{Regime~II:} For $L_1 \in [0, 2m]$, $u \in L_1 \cdot W_m$, and $U_2 - u \in (2m - L_1) \cdot W_m$,
+\[
+w = x(0, L_1, u), \qquad w' = x(0,\; 2m - L_1,\; U_2 - u) \implies w + w' = w_{\max}.
+\]
+\end{itemize}
+Figure~\ref{fig:symmetry} displays the partition of $\{0, \dots, m - 1\} \times \mathcal{I}_m$ into four exhaustive cases.
+
+\input{figures/fig_symmetry.tex}
+
+\begin{lemma}\label{lem:cover}
+For every $(j, s) \in \{0, \dots, m - 1\} \times \mathcal{I}_m$, there exist $w, w' \in H_8(m)$ with $w \equiv j A_m + s \pmod{m A_m}$ and $w + w' = w_{\max}$.
+\end{lemma}
+
+\begin{proof}
+Set $u_1 := s + j(m+1)$. Since $s \le 2m^2 + 3m + 2$ and $j \le m - 1$, we have $u_1 \le U_1$.
+
+\emph{Case 1: $u_1 \in [0, U_1] \setminus (\mathcal{G}_m \cup (U_1 - \mathcal{G}_m))$.}
+Let $L \in \Z$ be the unique integer with $d_1 := L(2m+1) - u_1 \in \mathcal{D}_m$. Because $(2m+1)^2 - U_1 = m(m+1)$, we have $(2m + 1 - L)(2m+1) - (U_1 - u_1) = m(m+1) - d_1 \in \mathcal{D}_m$. By Lemma~\ref{lem:Dm}, $L \ge 0$, $2m + 1 - L \ge 0$, $u_1 \in L \cdot W_m$, and $U_1 - u_1 \in (2m + 1 - L) \cdot W_m$.
+\begin{itemize}
+\item \emph{Subcase 1a ($j \le L \le m + 2 + j$):} Regime~I with $L_0 = L - j$ and $u = u_1$ gives $w = x(L_0, j, u_1) \equiv j A_m + s \pmod{m A_m}$.
+\item \emph{Subcase 1b ($L < j$):} Take Regime~II with $L_1 = j$, $L_1' = 2m - j \ge m + 1$, and $u = u_1$. Since $L < j$, we have $u_1 \in L \cdot W_m \subseteq j \cdot W_m$ and $u_1 \le (m - 2)(2m+1) < U_2$, so $u' := U_2 - u_1 > 0$; by Lemma~\ref{lem:sumset}(5), $u' \notin \mathcal{G}_m$. Writing $u_1 = q_1 m + s_1$ ($0 \le s_1 \le q_1$) by Lemma~\ref{lem:sumset}(1) and $k = m - 1 - j \ge 0$, we have $L_1'(2m+1) - u' = (3 + 2k + q_1)m + (2 + k + s_1) \notin \mathcal{G}_m$ by Lemma~\ref{lem:sumset}(2). Thus $u' \in L_1' \cdot W_m$ by Lemma~\ref{lem:sumset}(3), and $w \equiv j A_m + s \pmod{m A_m}$.
+\item \emph{Subcase 1c ($L > m + 2 + j$):} Take Regime~II with $L_1 = m + j + 1 \ge m + 1$, $L_1' = m - 1 - j$, and $u = (s - A_m) + L_1(m+1)$. Direct expansion gives $u' := U_2 - u = U_1 - u_1$. Since $L' := 2m + 1 - L < m - 1 - j = L_1'$, we have $u' \in L' \cdot W_m \subseteq L_1' \cdot W_m$ and $u' \le (m - 2)(2m+1) < U_2$, so $u > 0$, $u \notin \mathcal{G}_m$ by Lemma~\ref{lem:sumset}(5), and writing $u' = q_2 m + s_2$ ($0 \le s_2 \le q_2$), $L_1(2m+1) - u = (3 + 2j + q_2)m + (2 + j + s_2) \notin \mathcal{G}_m$ by Lemma~\ref{lem:sumset}(2). Thus $u \in L_1 \cdot W_m$ by Lemma~\ref{lem:sumset}(3), and $w \equiv (j+1) A_m + (s - A_m) = j A_m + s \pmod{m A_m}$.
+\end{itemize}
+
+\emph{Case 2: $u_1 \in U_1 - \mathcal{G}_m$.}
+Write $x := U_1 - u_1 = \alpha m + \beta \in \mathcal{G}_m$ ($0 \le \alpha \le m - 2$, $\alpha + 1 \le \beta \le m - 1$). Take Regime~II with $L_1 = j + 1$, $L_1' = 2m - j - 1 \ge m$, and $u = (s - A_m) + L_1(m+1) = (m^2 - m - 1) - x$. Since $s \le 2m^2 + 3m + 2$, we have $x \ge (m - 1 - j)(m+1)$, which forces $\alpha \ge m - 2 - j$ (else $\alpha m + \beta \le (m - 2 - j)m - 1 < (m - 1 - j)(m+1)$). Thus $u = (m - 2 - \alpha)m + (m - 1 - \beta) =: q_u m + s_u$ satisfies $0 \le s_u \le q_u \le j < L_1$ (since $q_u - s_u = \beta - \alpha - 1 \ge 0$), so $u \in L_1 \cdot W_m$ by Lemma~\ref{lem:sumset}(1). Meanwhile $u' = U_2 - u = m^2 + m + x \notin \mathcal{G}_m$, and with $k = m - 1 - j \ge 0$, $L_1'(2m+1) - u' = (1 + 2k + q_u)m + (1 + k + s_u) \notin \mathcal{G}_m$ by Lemma~\ref{lem:sumset}(2). Hence $u' \in L_1' \cdot W_m$ by Lemma~\ref{lem:sumset}(3), and $w \equiv (j+1)A_m + (s - A_m) = j A_m + s \pmod{m A_m}$.
+
+\emph{Case 3: $u_1 \in \mathcal{G}_m$.}
+Write $u_1 = \alpha m + \beta \in \mathcal{G}_m$. Take Regime~II with $L_1 = m + j \ge m$, $L_1' = m - j$, $u = s + L_1(m+1) = m^2 + m + u_1$, and $u' = U_2 - u = (m^2 - m - 1) - u_1$. Since $s \ge -2m$, we have $u_1 \ge (j - 2)m + j$, forcing $\alpha \ge j - 2$. Thus $u' = (m - 2 - \alpha)m + (m - 1 - \beta) =: q_u m + s_u$ satisfies $0 \le s_u \le q_u \le m - j = L_1'$, so $u' \in L_1' \cdot W_m$ by Lemma~\ref{lem:sumset}(1). Meanwhile $u \ge m^2 + m \implies u \notin \mathcal{G}_m$, and $L_1(2m+1) - u = (1 + 2j + q_u)m + (1 + j + s_u) \notin \mathcal{G}_m$ by Lemma~\ref{lem:sumset}(2). Hence $u \in L_1 \cdot W_m$ by Lemma~\ref{lem:sumset}(3), and $w \equiv j A_m + s \pmod{m A_m}$.
+
+\emph{Case 4: $u_1 < 0$.}
+Since $s \ge -2m$, $u_1 = s + j(m+1) < 0$ occurs only for $j \in \{0, 1\}$. Take Regime~II with $L_1 = m + j$, $L_1' = m - j$, and $u = s + (m + j)(m+1) = m^2 + m + u_1$.
+\begin{itemize}
+\item If $j = 0$ ($s \in [-2m, -1]$): both $u = m^2 + m + s$ and $u' = m^2 - m - 1 - s$ lie in $[m^2 - m,\, m^2 + m - 1] \subseteq m \cdot W_m$ by Lemma~\ref{lem:sumset}(3), since $m(2m+1) - (m^2 + m - 1) = m^2 + 1 > m^2 - m - 1$.
+\item If $j = 1$ ($s \in [-2m, -m - 2]$): $u = (m+1)^2 + s \in [m^2 + 1,\, m^2 + m - 1] \subseteq (m+1) \cdot W_m$ by Lemma~\ref{lem:sumset}(3), while $u' = m^2 - 2m - 2 - s \in [m^2 - m,\, m^2 - 2]$ has the explicit form $(m-1)m + s'$ with $0 \le s' \le m - 2$, so $u' \in (m-1) \cdot W_m$ by Lemma~\ref{lem:sumset}(1).
+\end{itemize}
+In both subcases $w \equiv j A_m + s \pmod{m A_m}$.
+\end{proof}
+
+Combining Lemmas~\ref{lem:oneshot}, \ref{lem:Fnotin}, and~\ref{lem:cover} (noting $w_{\max} = w + w' \in H_8(m)$) proves part~(2) of Theorem~\ref{thm:S8}.
+
+\subsection{Lower bound $\rho(H_8(m)) \ge m - 1$ and inductive gluing}\label{subsec:S8_rho}
+
+For each $k \in \{1, 2, \dots, m - 1\}$, consider the element
+\[
+b_k(m) := (m + 1 - k)\, g_1 + k\, g_5 = (m+1) a_m + k D_m + m(m+1).
+\]
+Since $(m+1)m = 0 + m(m+1)$, we also have the disjoint factorization
+\[
+b_k(m) = g_0 + (m - k)\, g_2 + k\, g_6.
+\]
+Let $b_k(m) = \sum_{i=0}^3 c_i (a_m + w_i) + \sum_{i=0}^3 e_i (a_m + D_m + w_i)$ be any factorization in $H_8(m)$, with total length $L := \sum (c_i + e_i)$ and Layer-1 count $L_1 := \sum e_i$ (where $w_0 = 0, w_1 = m, w_2 = m+1, w_3 = 2m+1$).
+\begin{enumerate}
+\item \emph{Exact length $L = m + 1$:} Direct expansion yields $(m+2) g_0 - b_k(m) = (m - k) D_m > 0$ and $b_k(m) - m g_7 = 2m^2 + 5m + 2 + (k - 1) D_m > 0$, forcing $L = m + 1$.
+\item \emph{Exact $L_1 = k$ and weight sum $u = m(m+1)$:} Subtracting $(m+1) a_m$ gives $L_1 D_m + \sum_{i=0}^3 \nu_i w_i = k D_m + m(m+1)$, where $\nu_i := c_i + e_i$. Since $0 \le \sum \nu_i w_i \le (m+1)(2m+1) = 2m^2 + 3m + 1 < 2(m+1)^2 = D_m$ and $0 < m(m+1) < D_m$, uniqueness of Euclidean division by $D_m$ forces $L_1 = k$ and $\sum_{i=0}^3 \nu_i w_i = m(m+1)$.
+\item \emph{Disjointness:} Reducing $\nu_1 m + \nu_2(m+1) + \nu_3(2m+1) = m(m+1)$ modulo $m$ gives $\nu_2 + \nu_3 \equiv 0 \pmod m$. Since $0 \le \nu_2 + \nu_3 \le m + 1$ and $m \ge 2$ (so $2m > m + 1$), either $\nu_2 + \nu_3 = 0$, giving $(\nu_0, \nu_1, \nu_2, \nu_3) = (0, m+1, 0, 0)$ (support $\subseteq \{g_1, g_5\}$), or $\nu_2 + \nu_3 = m$, giving $(\nu_0, \nu_1, \nu_2, \nu_3) = (1, 0, m, 0)$ (support $\subseteq \{g_0, g_2, g_4, g_6\}$).
+\end{enumerate}
+Thus each of the $m - 1$ strictly increasing elements $b_1(m) < \dots < b_{m-1}(m)$ has $c(b_k(m)) \ge 2$. By~\eqref{eq:rosales}, $\rho(H_8(m)) \ge m - 1$, proving part~(3) of Theorem~\ref{thm:S8}.
+
+Finally, for the inductive gluing $H_{e+1}(m) = 2 H_e(m) + \N d_e(m)$ ($e \ge 8$): at $e = 8$, $d_8(m) = g_1 + g_2 = 2a_m + 2m + 1$ is odd and a sum of two minimal generators of $H_8(m)$. Inductively, if $\msg(H_e(m))$ has size $e$ and $d_e(m)$ is odd and a sum of two minimal generators of $H_e(m)$, then $d_e(m) \notin 2 H_e(m)$ by parity; and if $2x = 2s + k d_e(m)$ for some $x \in \msg(H_e(m))$, $s \in H_e(m)$, and $k \ge 1$, then parity forces $k = 2j \ge 2$, giving $x = s + j d_e(m)$, impossible because $d_e(m)$ is a sum of two minimal generators of $H_e(m)$. Hence $\msg(H_{e+1}(m)) = (2 \cdot \msg(H_e(m))) \cup \{d_e(m)\}$ has exact cardinality $e + 1$, and $d_{e+1}(m) = 2\min(H_e(m) \setminus \{0\}) + d_e(m)$ is again odd and a sum of two minimal generators of $H_{e+1}(m)$. By the gluing theorem~\cite{D76,R97,RGS09}, each step preserves symmetry and satisfies $\rho(H_{e+1}(m)) = \rho(H_e(m)) + 1$. This completes the proof of Theorem~\ref{thm:S8}. \qed
+
+\section{Simultaneous Divergence of All Interior Betti Numbers for $e \ge 8$}\label{sec:allbetti}
+
+Fix an arbitrary field $\kk$ and an integer $m \ge 2$. Write $\mathcal{C} := \{(L, L_1, c_1, c_2) \in \N^4 : 0 \le L_1, c_1, c_2 \le L\}$, define the coordinate-sum map $\sigma : \N^8 \to \mathcal{C}$ by
+\[
+\sigma(z_0, \dots, z_7) := \Bigl(\sum_{i=0}^7 z_i,\;\; \sum_{i=0}^7 \epsilon_3(i) z_i,\;\; \sum_{i=0}^7 \epsilon_1(i) z_i,\;\; \sum_{i=0}^7 \epsilon_2(i) z_i\Bigr),
+\]
+and set $\Psi(L, L_1, c_1, c_2) := L a_m + L_1 D_m + c_1 m + c_2(m+1)$, so $\sum_{i=0}^7 z_i g_i = \Psi(\sigma(z))$.
+
+\begin{lemma}[Cone-fiber criterion for $\Delta_h$]\label{lem:conefiber}
+The map $\sigma : \N^8 \to \mathcal{C}$ is surjective. Consequently, indexing the divisor complex $\Delta_h$ on $\{0, \dots, 7\}$, for every $h \in H_8(m)$ and every subset $I \subseteq \{0, \dots, 7\}$, writing $\chi_I \in \{0, 1\}^8$ for the indicator vector of $I$ and $z_I := \sigma(\chi_I) = (|I|, L_1(I), c_1(I), c_2(I))$, we have
+\[
+I \in \Delta_h \iff \exists\, p \in \Psi^{-1}(h) \cap \mathcal{C} \text{ such that } p - z_I \in \mathcal{C}.
+\]
+\end{lemma}
+
+\begin{proof}
+Given $p = (L, L_1, c_1, c_2) \in \mathcal{C}$, define the $L$ Boolean-cube vertices $v^{(j)} := (\mathbf{1}[j > L - c_1],\, \mathbf{1}[j > L - c_2],\, \mathbf{1}[j > L - L_1]) \in \{0, 1\}^3$ ($1 \le j \le L$), where $\mathbf{1}[\cdot] \in \{0, 1\}$ is the predicate indicator, and let $e_v \in \N^8$ denote the standard basis vector indexed by $v \in \{0, 1\}^3$. Their coordinate sums equal $(c_1, c_2, L_1)$, so $\sigma(\sum_{j=1}^L e_{v^{(j)}}) = p$, proving surjectivity. For the equivalence: if $h - \sum_{j \in I} g_j = \sum_{i=0}^7 w_i g_i$ with $w \in \N^8$, then $p := \sigma(w + \chi_I) \in \Psi^{-1}(h) \cap \mathcal{C}$ satisfies $p - z_I = \sigma(w) \in \mathcal{C}$. Conversely, if $p \in \Psi^{-1}(h) \cap \mathcal{C}$ and $p - z_I \in \mathcal{C}$, surjectivity gives $w \in \N^8$ with $\sigma(w) = p - z_I$, so $\sum w_i g_i = \Psi(p - z_I) = h - \sum_{j \in I} g_j \in H_8(m)$.
+\end{proof}
+
+We now construct two explicit families of degrees in $H_8(m)$ whose divisor complexes have nonvanishing $\widetilde{H}_1$ and $\widetilde{H}_2$ (Figure~\ref{fig:mayer_vietoris}).
+
+\input{figures/fig_mayer_vietoris.tex}
+
+\begin{lemma}[{Lower bound $b_2(\kk[H_8(m)]) \ge m - 2$}]\label{lem:b2}
+For every $m \ge 3$ and every integer $L_1 \in \{2, 3, \dots, m - 1\}$, the element
+\[
+y_1(L_1) := (m + 2) a_m + L_1 D_m + m(m+1) \in H_8(m)
+\]
+satisfies $\beta_{2, y_1(L_1)}(\kk[H_8(m)]) = 1$. Hence $b_2(\kk[H_8(m)]) \ge m - 2$ for all $m \ge 2$.
+\end{lemma}
+
+\begin{proof}
+For $m = 2$ the bound $b_2 \ge 0$ is trivial; assume $m \ge 3$ and fix $2 \le L_1 \le m - 1$. Let $p = (L', L_1', c_1', c_2') \in \Psi^{-1}(y_1(L_1)) \cap \mathcal{C}$ and $u' := c_1' m + c_2'(m+1) \in [0, L'(2m+1)]$.
+Since $L_1 D_m + m(m+1) \le (m-1)D_m + m(m+1) < m D_m + m(m+1) = a_m$, we have $y_1(L_1) < (m+3)a_m$, forcing $L' \le m + 2$. Conversely,
+\[
+y_1(L_1) - (m+1) g_7 = (L_1 - 1) D_m - (m+1) \ge D_m - (m+1) = 2(m+1)^2 - (m+1) > 0,
+\]
+forcing $L' \ge m + 2$, so $L' = m + 2$. Then $L_1' D_m + u' = L_1 D_m + m(m+1)$. If $L_1' \ge L_1 + 1$, then $u' \le m(m+1) - D_m < 0$; if $L_1' \le L_1 - 1$, then $u' \ge D_m + m(m+1) = 3m^2 + 5m + 2 > 2m^2 + 5m + 2 = (m+2)(2m+1)$, impossible. Hence $L_1' = L_1$ and $c_1' m + c_2'(m+1) = m(m+1)$. Reducing modulo $m + 1$ gives $(m+1) \mid c_1' \in [0, m+2]$, so $c_1' \in \{0, m+1\}$, yielding exactly two points in $\Psi^{-1}(y_1(L_1)) \cap \mathcal{C}$:
+\[
+p_0 = (m + 2,\; L_1,\; 0,\; m), \qquad p_1 = (m + 2,\; L_1,\; m + 1,\; 0).
+\]
+By Lemma~\ref{lem:conefiber}, $\Delta_{y_1(L_1)} = U_1 \cup U_2$, where:
+\begin{itemize}
+\item $p_0 - z_I \in \mathcal{C}$ requires $c_1(I) = 0$, i.e., $I \subseteq \{0, 2, 4, 6\}$. Conversely, every such $I$ has $|I| \le 4 < m + 2$, $L_1(I) \le 2 \le L_1$, $|I| - L_1(I) \le 2 < 3 \le (m+2) - L_1$, $c_2(I) \le 2 < m$, and $|I| - c_2(I) \le 2 = (m+2) - m$, so $p_0 - z_I \in \mathcal{C}$. Thus $U_2 = 2^{\{0, 2, 4, 6\}}$ (a $3$-simplex).
+\item $p_1 - z_I \in \mathcal{C}$ requires $c_2(I) = 0$ ($I \subseteq \{0, 1, 4, 5\}$) and $(m+1) - c_1(I) \le (m+2) - |I|$, i.e., $|I \cap \{0, 4\}| \le 1$, so $I \subseteq \{0, 1, 5\}$ or $I \subseteq \{1, 4, 5\}$. Every such $I$ has $|I| \le 3$, $L_1(I) \le 2 \le L_1$, $|I| - L_1(I) \le 2 < (m+2) - L_1$, and $c_1(I) \le 2 < m + 1$, so $U_1 = 2^{\{0, 1, 5\}} \cup 2^{\{1, 4, 5\}}$.
+\end{itemize}
+Both $U_1$ (a cone with apex $1$) and $U_2$ (a cone with apex $0$) are contractible, while $U_1 \cap U_2 = \{\emptyset, \{0\}, \{4\}\} \cong S^0$. The reduced Mayer--Vietoris exact sequence for $\Delta_{y_1(L_1)} = U_1 \cup U_2$ gives
+\[
+\widetilde{H}_1(\Delta_{y_1(L_1)}; \kk) \cong \widetilde{H}_0(U_1 \cap U_2; \kk) \cong \kk.
+\]
+By~\eqref{eq:cmbh}, $\beta_{2, y_1(L_1)}(\kk[H_8(m)]) = 1$. Summing over the $m - 2$ strictly increasing elements $y_1(2) < \dots < y_1(m-1)$ gives $b_2(\kk[H_8(m)]) \ge m - 2$.
+\end{proof}
+
+\begin{lemma}[{Lower bound $b_3(\kk[H_8(m)]) \ge m - 3$}]\label{lem:b3}
+For every $m \ge 4$ and every integer $L_1 \in \{3, 4, \dots, m - 1\}$, the element
+\[
+y_2(L_1) := y_1(L_1) + g_1 = (m + 3) a_m + L_1 D_m + m(m+2) \in H_8(m)
+\]
+satisfies $\beta_{3, y_2(L_1)}(\kk[H_8(m)]) = 1$. Hence $b_3(\kk[H_8(m)]) \ge m - 3$ for all $m \ge 2$.
+\end{lemma}
+
+\begin{proof}
+For $m \in \{2, 3\}$ the bound $b_3 \ge m - 3$ is trivial; assume $m \ge 4$ and fix $3 \le L_1 \le m - 1$. Let $p = (L', L_1', c_1', c_2') \in \Psi^{-1}(y_2(L_1)) \cap \mathcal{C}$ and $u' := c_1' m + c_2'(m+1)$.
+Since $L_1 D_m + m(m+2) \le (m-1)D_m + m(m+2) = a_m - (2m^2 + 3m + 2) < a_m$, we have $L' \le m + 3$. Conversely,
+\[
+y_2(L_1) - (m+2) g_7 = (L_1 - 2) D_m - 2(m+1) \ge D_m - 2(m+1) = 2m(m+1) > 0,
+\]
+forcing $L' = m + 3$. Then $L_1' D_m + u' = L_1 D_m + m(m+2)$. If $L_1' \ge L_1 + 1$, then $u' \le m(m+2) - D_m < 0$; if $L_1' \le L_1 - 1$, then $u' \ge D_m + m(m+2) = 3m^2 + 6m + 2 > 2m^2 + 7m + 3 = (m+3)(2m+1)$ (difference $m^2 - m - 1 \ge 11 > 0$ for $m \ge 4$), impossible. Hence $L_1' = L_1$ and $c_1' m + c_2'(m+1) = m + m(m+1)$. Reducing modulo $m + 1$ gives $c_1' \equiv 1 \pmod{m+1}$ with $0 \le c_1' \le m + 3$, yielding exactly two points in $\Psi^{-1}(y_2(L_1)) \cap \mathcal{C}$:
+\[
+q_0 = (m + 3,\; L_1,\; 1,\; m), \qquad q_1 = (m + 3,\; L_1,\; m + 2,\; 0).
+\]
+By Lemma~\ref{lem:conefiber}, $\Delta_{y_2(L_1)} = U_1 \cup U_2$, where:
+\begin{itemize}
+\item $q_0 - z_I \in \mathcal{C}$ requires $c_1(I) \le 1$, i.e., $|I \cap \{1, 3, 5, 7\}| \le 1$, so $I \subseteq \{0, 2, 4, 6\} \cup \{j\}$ for some $j \in \{1, 3, 5, 7\}$. Every such $I$ satisfies $|I| \le 5 < m + 3$, $L_1(I) \le 3 \le L_1$, $|I| - L_1(I) \le 3 < 4 \le (m+3) - L_1$, $c_1(I) \le 1$, $|I| - c_1(I) \le 4 < m + 2$, $c_2(I) \le 3 < m$ (as $m \ge 4$), and $|I| - c_2(I) \le 3 = (m+3) - m$. Thus $U_2 = \bigcup_{j \in \{1, 3, 5, 7\}} 2^{\{0, 2, 4, 6, j\}}$.
+\item $q_1 - z_I \in \mathcal{C}$ requires $c_2(I) = 0$ ($I \subseteq \{0, 1, 4, 5\}$) and $|I \cap \{0, 4\}| \le 1$, with all remaining bounds automatic for $m \ge 4$ and $3 \le L_1 \le m - 1$. Thus $U_1 = 2^{\{0, 1, 5\}} \cup 2^{\{1, 4, 5\}}$.
+\end{itemize}
+Again $U_1$ (cone with apex $1$) and $U_2$ (cone with apex $0$) are contractible. A subset $I$ lies in $U_1 \cap U_2$ iff $I \subseteq \{0, 1, 4, 5\}$, $|I \cap \{0, 4\}| \le 1$, and $|I \cap \{1, 5\}| \le 1$---precisely the $4$-cycle $C_4$ with vertices $\{0, 1, 4, 5\}$ and edges $\{0, 1\}, \{1, 4\}, \{4, 5\}, \{5, 0\}$. By reduced Mayer--Vietoris,
+\[
+\widetilde{H}_2(\Delta_{y_2(L_1)}; \kk) \cong \widetilde{H}_1(C_4; \kk) \cong \kk,
+\]
+so $\beta_{3, y_2(L_1)}(\kk[H_8(m)]) = 1$ by~\eqref{eq:cmbh}. Summing over $y_2(3) < \dots < y_2(m-1)$ gives $b_3(\kk[H_8(m)]) \ge m - 3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:allbetti}]
+By Theorem~\ref{thm:S8} and Kunz's theorem~\cite{K70}, $\kk[H_8(m)]$ is a $1$-dimensional Gorenstein domain of codimension $7$ over $\kk$, so $b_0 = b_7 = 1$ and $b_i = b_{7-i}$ for $0 \le i \le 7$. Together with Theorem~\ref{thm:S8}(3) ($b_1 = \rho \ge m - 1$) and Lemmas~\ref{lem:b2} and~\ref{lem:b3}, this establishes~(1).
+
+For~(2), at each gluing step $H_{e+1}(m) = 2 H_e(m) + \N d_e(m)$, let $M_e \in R = \kk[x_0, \dots, x_{e-1}]$ be a monomial of degree $d_e(m)$ in $H_e(m)$ (so $\deg(M_e) \ge 2$ in the standard polynomial grading, as $d_e(m) \notin \{0\} \cup \msg(H_e(m))$). By Section~\ref{sec:prelim}, the defining ideal of $\kk[H_{e+1}(m)]$ in $R' = R[z]$ is $I_{H_{e+1}(m)} = I_{H_e(m)} R' + (z^2 - M_e)$. Since $\kk[H_e(m)][z] \cong R'/I_{H_e(m)} R'$ is a domain and $z^2 - M_e$ is monic in $z$, $z^2 - M_e$ is a nonzerodivisor on $\kk[H_e(m)][z]$. Therefore, if $\mathbb{F}_\bullet$ is a minimal graded free $R$-resolution of $\kk[H_e(m)]$, the tensor product $\mathbb{F}_\bullet \otimes_R (0 \to R' \xrightarrow{\,z^2 - M_e\,} R' \to 0)$ is a graded free $R'$-resolution of $\kk[H_{e+1}(m)]$ (see also~\cite{GS19}). It is minimal because all differential entries of $\mathbb{F}_\bullet$ lie in $\mathfrak{m}_R \subset \mathfrak{m}_{R'}$ and $z^2 - M_e \in \mathfrak{m}_{R'}$. Hence $b_i(\kk[H_{e+1}(m)]) = b_i(\kk[H_e(m)]) + b_{i-1}(\kk[H_e(m)])$, and induction on $e - 8 \ge 0$ gives the binomial convolution formula in~(2).
+
+Finally, given $e \ge 8$ and $1 \le i \le e - 2$, the integer interval $[i - (e - 8),\, i]$ has left endpoint $i - e + 8 \le 6$ and right endpoint $i \ge 1$, so it contains some $k = i - j_0 \in \{1, 2, 3, 4, 5, 6\}$ with $0 \le j_0 \le e - 8$. By part~(1) and Gorenstein symmetry, $b_k(\kk[H_8(m)]) \ge m - 3$, so $b_i(\kk[H_e(m)]) \ge \binom{e-8}{j_0} b_k(\kk[H_8(m)]) \ge m - 3 \to \infty$, while $b_0 = b_{e-1} = 1$. Since every symmetric numerical semigroup is almost symmetric and nearly Gorenstein, this refutes both Stamate's Problem~22 and the Moscariello--Sammartano Uniform Boundedness Problem~24 in every interior degree $1 \le i \le e - 2$ for all $e \ge 8$.
+\end{proof}
+
+\section{Quadratic Uniform Boundedness in Embedding Dimension $5$}\label{sec:e5quad}
+
+Throughout Sections~\ref{sec:e5quad} and~\ref{sec:S5_60}, let $S = \langle n_1, n_2, n_3, n_4, n_5 \rangle$ be any numerical semigroup of embedding dimension $5$ and Cohen--Macaulay type $t = t(S) = |\PF(S)| \ge 1$.
+
+\subsection{Pure-$5$ and non-redundant support-partition accounting}
+For each $i \in \{1, \dots, 5\}$, let $\alpha_i := \min\{k \in \Z_{\ge 1} : k n_i \in \langle n_j : j \ne i \rangle\}$ and put $P := \{\alpha_1 n_1, \dots, \alpha_5 n_5\} \subseteq \Betti(S)$. Let $\mathcal{P}_{2,3}$ be the set of $10$ unordered $(2, 3)$ partitions $\sigma = (A, A^c)$ of $\{1, \dots, 5\}$ ($|A| = 2$), and let $\mathcal{P}_{2,2}$ be the set of $15$ unordered $(2, 2)$ partitions $\pi = (A, B)$ of $4$-element subsets of $\{1, \dots, 5\}$ ($|A| = |B| = 2$, $A \cap B = \emptyset$).
+
+For each $\sigma = (A, A^c) \in \mathcal{P}_{2,3}$, let $\mathcal{N}_\sigma \subseteq \Betti(S)$ be the set of Betti elements admitting factorizations of full support $A$ and full support $A^c$ in distinct connected components of $\nabla_h$. For each $\pi = (A, B) \in \mathcal{P}_{2,2}$ omitting $m_\pi \in \{1, \dots, 5\} \setminus (A \cup B)$, let $\mathcal{M}_\pi \subseteq \Betti(S)$ be the set of Betti elements admitting factorizations of full support $A$ and full support $B$ in distinct components of $\nabla_h$, and define the \emph{non-redundant} $(2, 2)$ Betti set
+\[
+\Mcirc_{(A, B)} := \mathcal{M}_{(A, B)} \setminus \bigl(\mathcal{N}_{(A,\, B \cup \{m_\pi\})} \cup \mathcal{N}_{(B,\, A \cup \{m_\pi\})}\bigr).
+\]
+
+\begin{lemma}[Pure-$5$ Betti accounting]\label{lem:pure5}
+For every $5$-generated numerical semigroup $S$,
+\[
+\rho(S) \le 5 + \sum_{\pi \in \mathcal{P}_{2,2}} |\Mcirc_\pi| + \sum_{\sigma \in \mathcal{P}_{2,3}} |\mathcal{N}_\sigma|.
+\]
+\end{lemma}
+
+\begin{proof}
+Consider any $h \in \Betti(S)$.
+\begin{itemize}
+\item If $h \in P$, let $s(h) \ge 1$ be the number of components of $\nabla_h$ whose union of supports is a singleton $\{i\}$ (each $i \in \{1, \dots, 5\}$ forms a singleton component of $\nabla_h$ iff $h = \alpha_i n_i$ by minimality of $\alpha_i$, so $\sum_{h \in P} s(h) = 5$), and let $p(h) \ge 0$ be the number of components of $\nabla_h$ whose support union has size at least $2$. Since distinct components have disjoint support unions inside $\{1, \dots, 5\}$, we have $s(h) + 2p(h) \le 5$. If $p(h) \le 1$, then $c(h) - 1 = s(h) + p(h) - 1 \le s(h)$. If $p(h) = 2$, then $s(h) = 1$, $c(h) - 1 = 2 = s(h) + 1$, and up to relabeling the three components have support unions $\{5\}$, $\{1, 2\}$, and $\{3, 4\}$; hence $h$ admits no full-support $\{1, 2, 5\}$- or $\{3, 4, 5\}$-factorization (which would connect $\{5\}$ to $\{1, 2\}$ or $\{3, 4\}$), so $h \in \Mcirc_{(\{1,2\},\{3,4\})}$.
+\item If $h \notin P$, every component $C$ of $\nabla_h$ contains a factorization of support size at least $2$: if $a e_i \in C$, then $h \notin P$ and $c(h) \ge 2$ force $a > \alpha_i$, so replacing $\alpha_i n_i$ by a factorization outside $\{i\}$ yields a factorization in $C$ of support size $\ge 2$. Since $2c(h) \le 5$, we have $c(h) = 2$, $c(h) - 1 = 1$, and the two components have support-union sizes either $(2, 2)$ or $(2, 3)$: if $h$ admits full-support $(2, 3)$ factorizations in its two components then $h \in \mathcal{N}_\sigma$ for some $\sigma$; otherwise each component contains a support-size-$2$ factorization (if a component has support union $\{3, 4, 5\}$ with no full-support $\{3, 4, 5\}$-factorization, it still contains a support-size-$2$ factorization), placing $h \in \Mcirc_\pi$ for some $\pi$.
+\end{itemize}
+Summing $c(h) - 1$ over all $h \in \Betti(S)$ via~\eqref{eq:rosales} yields the stated inequality.
+\end{proof}
+
+\subsection{Shared mixed-union order machinery}
+Without loss of generality, fix an ordered $(2, 2)$ partition $\pi = (\{1, 2\}, \{3, 4\})$ (whose second block combines with the omitted generator $5$ to form the adjacent $(2, 3)$ partition $\sigma = (\{1, 2\}, \{3, 4, 5\})$), and define the \emph{mixed disjoint union}
+\[
+\mathcal{U}_{(\{1,2\},\{3,4\})} := \Mcirc_{(\{1,2\},\{3,4\})} \sqcup \mathcal{N}_{(\{1,2\},\{3,4,5\})}
+\]
+(disjoint by definition of $\Mcirc$). For each $h \in \mathcal{U}_{(\{1,2\},\{3,4\})}$, let $h = a_h n_1 + b_h n_2$ ($a_h, b_h \ge 1$) be the unique factorization of $h$ with \emph{$a_h \ge 1$ minimal among all support-$\{1, 2\}$ factorizations of $h$}, and choose any factorization $h = c_h n_3 + d_h n_4 + e_h n_5$ in a distinct component of $\nabla_h$ with $c_h, d_h \ge 1$ and $e_h = 0$ if $h \in \Mcirc_\pi$, $e_h \ge 1$ if $h \in \mathcal{N}_\sigma$.
+
+Notice that $\{(a_h, b_h) : h \in \mathcal{U}_\pi\}$ is a strict antichain in $\Z_{\ge 1}^2$: if $a_h \le a_{h'}$ and $b_h \le b_{h'}$ for distinct $h, h' \in \mathcal{U}_\pi$, then $h' = (a_{h'} - a_h)n_1 + (b_{h'} - b_h)n_2 + c_h n_3 + d_h n_4 + e_h n_5$ connects the $\{1, 2\}$-component of $\nabla_{h'}$ to $\{3, 4\}$, contradiction (regardless of whether $h, h'$ lie in $\Mcirc_\pi$ or $\mathcal{N}_\sigma$).
+
+Furthermore, for every $h \in \mathcal{U}_\pi$ and every cross-pair $(\alpha, \beta) \in \{1, 2\} \times \{3, 4\}$, we have $h - n_\alpha - n_\beta \notin S$ (else adding $n_\alpha + n_\beta$ bridges the two components of $\nabla_h$). Hence there exist four pseudo-Frobenius numbers $f_u(h), f_p(h), f_q(h), f_v(h) \in \PF(S)$ (not necessarily distinct) such that
+\[
+f_u(h) - h + n_1 + n_3 \in S,\quad f_p(h) - h + n_1 + n_4 \in S,\quad f_q(h) - h + n_2 + n_3 \in S,\quad f_v(h) - h + n_2 + n_4 \in S.
+\]
+Suppose $h_1, \dots, h_N \in \mathcal{U}_\pi$ are $N$ distinct elements ordered strictly by decreasing $a$:
+\[
+a_1 > a_2 > \dots > a_N \ge 1, \qquad 1 \le b_1 < b_2 < \dots < b_N
+\]
+(with \emph{no} ordering assumption on $c_k, d_k, e_k$). Whenever $h_1, \dots, h_N$ share a common $f_u \in \PF(S)$, pick any factorization $u^{(k)} \in Z(f_u - h_k + n_1 + n_3)$ for each $k$; since $h_k - n_1, h_k - n_3 \in S$ and $f_u \notin S$, we have $u_1^{(k)} = u_3^{(k)} = 0$. Write $U_k := u_5^{(k)} \ge 0$, giving two exact representations of $f_u$:
+\begin{align*}
+f_u^{\mathrm{A}}(k) &= (a_k - 1)n_1 + (b_k + u_2^{(k)})n_2 - n_3 + u_4^{(k)} n_4 + U_k n_5,\\
+f_u^{\mathrm{B}}(k) &= -n_1 + u_2^{(k)} n_2 + (c_k - 1)n_3 + (d_k + u_4^{(k)})n_4 + (e_k + U_k)n_5.
+\end{align*}
+Similarly, whenever $f_p, f_q, f_v \in \PF(S)$ are shared on $h_1, \dots, h_N$, pick factorizations $p^{(k)} \in Z(f_p - h_k + n_1 + n_4)$ ($p_1^{(k)} = p_4^{(k)} = 0$, $P_k := p_5^{(k)}$), $q^{(k)} \in Z(f_q - h_k + n_2 + n_3)$ ($q_2^{(k)} = q_3^{(k)} = 0$, $Q_k := q_5^{(k)}$), and $v^{(k)} \in Z(f_v - h_k + n_2 + n_4)$ ($v_2^{(k)} = v_4^{(k)} = 0$, $V_k := v_5^{(k)}$), with analogous A- and B-forms.
+
+\begin{lemma}[Ordering-free step bounds]\label{lem:stepbounds}
+For every $1 \le i < j \le N$, whenever the corresponding pseudo-Frobenius element is shared on $h_1, \dots, h_N$, we have
+\[
+u_2^{(i)},\; p_2^{(i)} < b_j - b_i \qquad \text{and} \qquad q_1^{(j)},\; v_1^{(j)} < a_i - a_j.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $\Delta_{ij} := (a_i - a_j)n_1 - (b_j - b_i)n_2 - (c_i - c_j)n_3 - (d_i - d_j)n_4 - (e_i - e_j)n_5 = (h_i - h_j) - (h_i - h_j) = 0$. Adding $\Delta_{ij}$ to $f_u^{\mathrm{B}}(i)$ cancels $c_i, d_i, e_i$ identically (regardless of whether $e_i, e_j$ are $0$ or $\ge 1$):
+\[
+f_u = (a_i - a_j - 1)n_1 + \bigl(u_2^{(i)} - (b_j - b_i)\bigr)n_2 + (c_j - 1)n_3 + (d_j + u_4^{(i)})n_4 + (e_j + U_i)n_5 \notin S.
+\]
+Since $a_i > a_j$, $c_j, d_j \ge 1$, and $e_j \ge 0$, every coefficient except that of $n_2$ is nonnegative, forcing $u_2^{(i)} < b_j - b_i$. The bound $p_2^{(i)} < b_j - b_i$ follows identically from $f_p^{\mathrm{B}}(i) + \Delta_{ij} \notin S$, and $q_1^{(j)}, v_1^{(j)} < a_i - a_j$ follow symmetrically by subtracting $\Delta_{ij}$ from $f_q^{\mathrm{B}}(j)$ and $f_v^{\mathrm{B}}(j)$.
+\end{proof}
+
+\begin{lemma}[Strict antitonicity on $\mathcal{U}_\pi$]\label{lem:antitone}
+\leavevmode
+\begin{enumerate}
+\item For every $1 \le i < j \le N - 1$, if $f_u$ is shared then $U_i \ne U_j$ and $U_i < U_j \iff u_4^{(i)} > u_4^{(j)}$; if $f_p$ is shared then $P_i \ne P_j$ and $P_i < P_j \iff p_3^{(i)} > p_3^{(j)}$.
+\item For every $2 \le j < k \le N$, if $f_q$ is shared then $Q_j \ne Q_k$ and $Q_j < Q_k \iff q_4^{(j)} > q_4^{(k)}$; if $f_v$ is shared then $V_j \ne V_k$ and $V_j < V_k \iff v_3^{(j)} > v_3^{(k)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), fix $1 \le i < j \le N - 1$ (so $j + 1 \le N$ exists). Equating $f_u^{\mathrm{A}}(i) = f_u^{\mathrm{A}}(j)$ cancels $f_u$ and gives
+\[
+(a_i - a_j)n_1 + (u_4^{(i)} - u_4^{(j)})n_4 + (U_i - U_j)n_5 = M n_2, \qquad M := (b_j + u_2^{(j)}) - (b_i + u_2^{(i)}).
+\]
+By Lemma~\ref{lem:stepbounds} on $(i, j)$ and $(j, j+1)$, we have $1 \le M < b_{j+1}$, while $1 \le a_i - a_j < a_i$.
+\begin{itemize}
+\item If $u_4^{(i)} \ge u_4^{(j)}$ and $U_i \ge U_j$ with at least one strict, substituting $M n_2$ into $h_{j+1} = a_{j+1} n_1 + b_{j+1} n_2$ produces $h_{j+1} = (a_{j+1} + a_i - a_j)n_1 + (b_{j+1} - M)n_2 + (u_4^{(i)} - u_4^{(j)})n_4 + (U_i - U_j)n_5$. If $h_{j+1} \in \mathcal{N}_\sigma$, this bridges $\{1, 2\}$ to $\{3, 4, 5\}$; if $h_{j+1} \in \Mcirc_\pi$, it either bridges $\{1, 2\}$ to $n_4$ (when $u_4^{(i)} > u_4^{(j)}$) or yields a full-support $\{1, 2, 5\}$-factorization of $h_{j+1}$ (contradicting $h_{j+1} \in \Mcirc_\pi$, including the three-component case $h_{j+1} = \alpha_5 n_5 \in P$).
+\item Symmetrically, if $u_4^{(i)} \le u_4^{(j)}$ and $U_i \le U_j$ with at least one strict, substituting $(a_i - a_j)n_1$ into $h_i$ gives the same contradiction at $h_i$.
+\item If $u_4^{(i)} = u_4^{(j)}$ and $U_i = U_j$, then $(a_i - a_j)n_1 = M n_2$ gives $h_i = a_j n_1 + (b_i + M)n_2$, a support-$\{1, 2\}$ factorization of $h_i$ with $1 \le a_j < a_i$, contradicting the minimality of $a_i$.
+\end{itemize}
+The proof for $p$ is identical ($n_3 \leftrightarrow n_4$). For part~(2), equating $f_q^{\mathrm{A}}(j) = f_q^{\mathrm{A}}(k)$ ($2 \le j < k \le N$) yields
+\[
+A n_1 + (q_4^{(j)} - q_4^{(k)})n_4 + (Q_j - Q_k)n_5 = (b_k - b_j) n_2, \qquad A := (a_j + q_1^{(j)}) - (a_k + q_1^{(k)}),
+\]
+with $1 \le A < a_{j-1}$ (using $j - 1 \ge 1$ and Lemma~\ref{lem:stepbounds} on $(j, k)$ and $(j-1, j)$) and $1 \le b_k - b_j < b_k$. The two same-sign strict cases substitute $(b_k - b_j) n_2$ into $h_k$ or $A n_1$ into $h_{j-1}$ just as above; in the equality case ($q_4^{(j)} = q_4^{(k)}$ and $Q_j = Q_k$), substituting $A n_1 = (b_k - b_j) n_2$ into $h_{j-1}$ gives $h_{j-1} = (a_{j-1} - A)n_1 + (b_{j-1} + b_k - b_j)n_2$ with $1 \le a_{j-1} - A < a_{j-1}$, contradicting the minimality of $a_{j-1}$ among support-$\{1, 2\}$ factorizations of $h_{j-1}$. The proof for $v$ is identical ($n_3 \leftrightarrow n_4$).
+\end{proof}
+
+\begin{lemma}[Four pure A-form order rules]\label{lem:order_rules}
+Whenever the relevant pseudo-Frobenius elements are shared on $h_1, \dots, h_N \in \mathcal{U}_\pi$, the following strict inequalities hold:
+\begin{enumerate}[leftmargin=*, align=left]
+\item[\textup{(A-Bwd)}] For all $1 \le r \le i < j \le N - 1$: $U_i > U_j \implies P_r, V_r < U_i$, and $P_i > P_j \implies U_r, Q_r < P_i$.
+\item[\textup{(A-Fwd)}] For all $1 \le i < j < k \le N$ (with $j \le N - 1$): $U_i < U_j \implies P_k, V_k < U_j$, and $P_i < P_j \implies U_k, Q_k < P_j$.
+\item[\textup{(A-Rev-Fwd)}] For all $2 \le j < k \le r \le N$: $Q_j < Q_k \implies V_r, P_r < Q_k$, and $V_j < V_k \implies Q_r, U_r < V_k$.
+\item[\textup{(A-Rev-Bwd)}] For all $1 \le r < j < k \le N$ (with $j \ge 2$): $Q_j > Q_k \implies V_r, P_r < Q_j$, and $V_j > V_k \implies Q_r, U_r < V_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each implication follows from a single three-term A-form identity of the shape $f_X^{\mathrm{A}}(r) + f_Y^{\mathrm{A}}(u) - f_Y^{\mathrm{A}}(v) = f_X \notin S$ (with $u \ne v$), in which $f_Y$ cancels identically (so no cross-$f$ equality is needed). We write out two representative identities; all others are obtained by $n_3 \leftrightarrow n_4$ or $(n_1, a) \leftrightarrow (n_2, b)$ symmetry.
+\begin{itemize}
+\item For \textup{(A-Bwd)} ($P_i > P_j \implies U_r < P_i$, $1 \le r \le i < j \le N - 1$):
+\begin{align*}
+f_u^{\mathrm{A}}(r) + f_p^{\mathrm{A}}(j) - f_p^{\mathrm{A}}(i) &= \bigl((a_r - a_i) + (a_j - 1)\bigr)n_1 + \bigl(b_r + u_2^{(r)} + p_2^{(j)} + (b_j - b_i - p_2^{(i)})\bigr)n_2 \\
+&\quad + (p_3^{(j)} - p_3^{(i)} - 1)n_3 + u_4^{(r)} n_4 + (U_r + P_j - P_i)n_5 = f_u \notin S.
+\end{align*}
+By $r \le i$, Lemma~\ref{lem:stepbounds} ($b_j - b_i > p_2^{(i)}$), and Lemma~\ref{lem:antitone}(1) ($P_i > P_j \implies p_3^{(j)} > p_3^{(i)}$), the first four coordinates are nonnegative, forcing $U_r + P_j < P_i$ and hence $U_r < P_i$. Replacing $f_u^{\mathrm{A}}(r)$ by $f_q^{\mathrm{A}}(r)$ gives $(a_r - a_i + a_j + q_1^{(r)})n_1 + (b_r - 1 + p_2^{(j)} + b_j - b_i - p_2^{(i)})n_2 + (p_3^{(j)} - p_3^{(i)} - 1)n_3 + q_4^{(r)} n_4 + (Q_r + P_j - P_i)n_5 = f_q \notin S$, forcing $Q_r < P_i$.
+\item For \textup{(A-Fwd)} ($P_i < P_j \implies U_k < P_j$, $1 \le i < j < k \le N$):
+\begin{align*}
+f_u^{\mathrm{A}}(k) + f_p^{\mathrm{A}}(i) - f_p^{\mathrm{A}}(j) &= \bigl((a_i - a_j) + (a_k - 1)\bigr)n_1 + \bigl(b_i + u_2^{(k)} + p_2^{(i)} + (b_k - b_j - p_2^{(j)})\bigr)n_2 \\
+&\quad + (p_3^{(i)} - p_3^{(j)} - 1)n_3 + u_4^{(k)} n_4 + (U_k + P_i - P_j)n_5 = f_u \notin S.
+\end{align*}
+By $i < j$, Lemma~\ref{lem:stepbounds} ($b_k - b_j > p_2^{(j)}$), and Lemma~\ref{lem:antitone}(1) ($P_i < P_j \implies p_3^{(i)} > p_3^{(j)}$), the first four coordinates are nonnegative, forcing $U_k + P_i < P_j$ and hence $U_k < P_j$; replacing $f_u^{\mathrm{A}}(k)$ by $f_q^{\mathrm{A}}(k)$ gives $Q_k < P_j$.
+\end{itemize}
+For \textup{(A-Rev-Fwd)} and \textup{(A-Rev-Bwd)}, evaluate $f_X^{\mathrm{A}}(r) + f_q^{\mathrm{A}}(j) - f_q^{\mathrm{A}}(k)$ (using $q_1^{(k)}, v_1^{(k)} < a_j - a_k$) and $f_X^{\mathrm{A}}(r) + f_q^{\mathrm{A}}(k) - f_q^{\mathrm{A}}(j)$ (using $q_1^{(j)}, v_1^{(j)} < a_r - a_j$) for $X \in \{v, p\}$, together with their $n_3 \leftrightarrow n_4$ mirrors, by Lemma~\ref{lem:stepbounds} and Lemma~\ref{lem:antitone}(2).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:e5quad} and Corollary~\ref{cor:e5cor}}
+
+\begin{proposition}[Mixed-union quadratic bound]\label{prop:U5t2}
+For every $5$-generated numerical semigroup $S$ of type $t = t(S) \ge 1$ and every mixed disjoint union $\mathcal{U}_\pi$, we have $|\mathcal{U}_\pi| \le 5\, t^2$.
+\end{proposition}
+
+\begin{proof}
+Assume for contradiction that $|\mathcal{U}_\pi| \ge 5\, t^2 + 1$. By the pigeonhole principle over the $t^2$ pairs $(f_u, f_p) \in \PF(S)^2$, there exist $N = 6$ distinct elements $h_1, \dots, h_6 \in \mathcal{U}_\pi$ sharing one fixed pair $(f_u, f_p) \in \PF(S)^2$. Order them by $a_1 > \dots > a_6 \ge 1$. Lemma~\ref{lem:order_rules} \textup{(A-Bwd)} and \textup{(A-Fwd)} apply on $\{1, 2, 3, 4, 5\}$ and yield two immediate consequences:
+\begin{itemize}
+\item \emph{No co-drop ($1 \le i < j \le 5$):} $U_i > U_j$ and $P_i > P_j$ cannot both hold, else \textup{(A-Bwd)} at $r = i$ gives $P_i < U_i$ and $U_i < P_i$.
+\item \emph{Rise forces future rise ($1 \le i < j < k < \ell \le 5$):} If $U_i < U_j$, then \textup{(A-Fwd)} on $(i, j, k)$ gives $P_k < U_j$, forcing $P_k < P_\ell$ (else $P_k > P_\ell$ gives $U_j < P_k$ by \textup{(A-Bwd)} on $(j, k, \ell)$). Symmetrically, $P_i < P_j \implies U_k < U_\ell$.
+\end{itemize}
+We now derive a contradiction in six lines:
+\begin{enumerate}
+\item By no co-drop on $(1, 2)$, swapping $n_3 \leftrightarrow n_4$ (which swaps $(f_u, u, U) \leftrightarrow (f_p, p, P)$) if needed, assume without loss of generality that $U_1 < U_2$.
+\item By rise-forces-future-rise on $(1, 2, 3, 4)$ and $(1, 2, 4, 5)$, we have $P_3 < P_4 < P_5$.
+\item By \textup{(A-Fwd)} on $(1, 2, 4)$ ($U_1 < U_2$) and $(3, 4, 5)$ ($P_3 < P_4$), we obtain $U_5 < P_4 < U_2$, so $U_2 > U_5$.
+\item By \textup{(A-Bwd)} on $(2, 2, 5)$ ($U_2 > U_5$), we have $P_2 < U_2$, hence $P_2 < P_3$ (else $P_2 > P_3$ gives $U_2 < P_2$ by \textup{(A-Bwd)} on $(2, 2, 3)$).
+\item By \textup{(A-Fwd)} on $(2, 3, 4)$ ($P_2 < P_3$), we obtain $U_4 < P_3 < P_4 < P_5$.
+\item Hence $U_1 > U_4$ (else $U_1 < U_4$ gives $P_5 < U_4$ by \textup{(A-Fwd)} on $(1, 4, 5)$). By \textup{(A-Bwd)} on $(1, 1, 4)$, $P_1 < U_1$, so $P_1 < P_2$ (else \textup{(A-Bwd)} on $(1, 1, 2)$ gives $U_1 < P_1$). Finally, rise-forces-future-rise on $(1, 2, 3, 4)$ ($P_1 < P_2$) yields $U_3 < U_4$, whence \textup{(A-Fwd)} on $(3, 4, 5)$ gives $P_5 < U_4$, contradicting line~(5). \qedhere
+\end{enumerate}
+\end{proof}
+
+\input{figures/fig_matching.tex}
+
+\begin{proof}[Proof of Theorem~\ref{thm:e5quad}]
+Index $\{1, 2, 3, 4, 5\}$ cyclically modulo $5$ (Figure~\ref{fig:matching}). Match all $10$ partitions in $\mathcal{P}_{2,3}$ (indexed by their $2$-element block $A$) injectively to $10$ distinct $(2, 2)$ partitions $(A, B) \in \mathcal{P}_{2,2}$ with $B \subset A^c$:
+\begin{itemize}
+\item the $5$ adjacent pairs: $\{i, i+1\} \mapsto (\{i, i+1\}, \{i+2, i+3\})$ (omitting $i + 4$, all $5$ distinct);
+\item the $5$ diagonal pairs: $\{i, i+2\} \mapsto (\{i, i+2\}, \{i+1, i+4\})$ (omitting $i + 3$, all $5$ distinct and disjoint from the adjacent pairs).
+\end{itemize}
+The remaining $5$ partitions in $\mathcal{P}_{2,2}$ are $(\{i, i+1\}, \{i+2, i+4\})$ (each unmatched, contributing $|\Mcirc_\pi| \le |\mathcal{U}_\pi|$). Applying Lemma~\ref{lem:pure5} and Proposition~\ref{prop:U5t2} to all $15$ buckets gives
+\[
+\rho(S) \le 5 + \sum_{k=1}^{10} |\mathcal{U}_{\pi_k}| + \sum_{k=11}^{15} |\Mcirc_{\pi_k}| \le 5 + 15 \cdot 5\, t^2 = 5 + 75\, t^2. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:e5cor}]
+(1) By Moscariello~\cite[Theorem~2 and Remark~17]{M23}, every almost-symmetric numerical semigroup $S$ with $\edim(S) = 5$ satisfies $t(S) \le 473$. Theorem~\ref{thm:e5quad} then yields $\rho(S) \le 5 + 75 \cdot 473^2 = 16{,}779{,}680$.
+(2) Immediate from Theorem~\ref{thm:e5quad}.
+\end{proof}
+
+\section{Computer-Free Symmetric Bound $S(5) \le 60$}\label{sec:S5_60}
+
+When $H$ is symmetric ($t(H) = 1$), all four complements $(u, p, q, v)$ share the unique Frobenius number $F = F(H)$ (more generally, pigeonholing over $\PF(S)^4$ gives factors of $t^4$ for arbitrary $t \ge 1$). We sharpen Proposition~\ref{prop:U5t2}'s bound $5$ to $4$ on the $10$ matched unions $\mathcal{U}_\pi$ and to $3$ on the $5$ unmatched sets $\Mcirc_\pi$.
+
+\begin{proposition}[Mixed-union bound $|\mathcal{U}_\pi| \le 4\,t^4$]\label{prop:U4}
+For every $5$-generated numerical semigroup $S$ of type $t \ge 1$ and every mixed disjoint union $\mathcal{U}_\pi$, $|\mathcal{U}_\pi| \le 4\, t^4$. In particular, $|\mathcal{U}_\pi| \le 4$ when $S$ is symmetric.
+\end{proposition}
+
+\begin{proof}
+Assume $|\mathcal{U}_\pi| \ge 4\, t^4 + 1$. By pigeonhole over $\PF(S)^4$, pick $N = 5$ distinct elements $h_1, \dots, h_5 \in \mathcal{U}_\pi$ sharing $(f_u, f_p, f_q, f_v) \in \PF(S)^4$, ordered by $a_1 > \dots > a_5 \ge 1$. Lemma~\ref{lem:order_rules} holds on $\{1, \dots, 5\}$ and gives four two-line facts:
+\begin{itemize}
+\item \emph{(F1)} For $1 \le i < j \le 4$, $\neg(U_i > U_j \land P_i > P_j)$, by \textup{(A-Bwd)} at $r = i$.
+\item \emph{(F2)} For $2 \le j < k \le 5$, $\neg(Q_j < Q_k \land V_j < V_k)$, by \textup{(A-Rev-Fwd)} at $r = k$.
+\item \emph{(F3)} For $1 \le i < j < k < \ell \le 5$, $U_i < U_j \implies V_k < V_\ell$: if $U_i < U_j$ and $V_k > V_\ell$, then \textup{(A-Fwd)} on $(i, j, k)$ gives $V_k < U_j$, while \textup{(A-Rev-Bwd)} on $(j, k, \ell)$ gives $U_j < V_k$, contradiction.
+\item \emph{(F4)} Symmetrically ($n_3 \leftrightarrow n_4$), for $1 \le i < j < k < \ell \le 5$, $P_i < P_j \implies Q_k < Q_\ell$.
+\end{itemize}
+By \emph{(F1)} on $(1, 2)$, swapping $n_3 \leftrightarrow n_4$ if needed, assume without loss of generality that $U_1 < U_2$.
+\begin{enumerate}
+\item By \emph{(F3)} on $(1, 2, 3, 4)$ and $(1, 2, 4, 5)$, $V_3 < V_4 < V_5$ (so $v_3^{(3)} > v_3^{(4)} > v_3^{(5)}$ by Lemma~\ref{lem:antitone}(2)).
+\item By \emph{(F2)} on $(3, 4)$ and $(4, 5)$, $Q_3 > Q_4 > Q_5$ (so $q_4^{(3)} < q_4^{(4)} < q_4^{(5)}$).
+\item By the contrapositive of \emph{(F4)} on $(1, 2, 4, 5)$ and $(2, 3, 4, 5)$ (since $Q_4 > Q_5$), $P_1 > P_2 > P_3$ (so $p_3^{(1)} < p_3^{(2)} < p_3^{(3)}$).
+\item By \textup{(A-Bwd)} on $(2, 2, 3)$ ($P_2 > P_3$), $Q_2 < P_2 < P_1$.
+\item Now evaluate $f_p^{\mathrm{A}}(1) + f_q^{\mathrm{A}}(5) - f_q^{\mathrm{A}}(2) = f_p \notin S$:
+\[
+\bigl(a_1 - a_2 + a_5 + q_1^{(5)} - q_1^{(2)} - 1\bigr)n_1 + \bigl(b_1 + p_2^{(1)} + b_5 - b_2\bigr)n_2 + p_3^{(1)} n_3 + \bigl(q_4^{(5)} - q_4^{(2)} - 1\bigr)n_4 + \bigl(P_1 + Q_5 - Q_2\bigr)n_5 \notin S.
+\]
+Here $a_1 - a_2 > q_1^{(2)}$ (Lemma~\ref{lem:stepbounds}), $b_5 > b_2$, and $P_1 + Q_5 \ge P_1 > Q_2$ by~(4), forcing $q_4^{(5)} \le q_4^{(2)}$; hence $q_4^{(4)} < q_4^{(5)} \le q_4^{(2)}$, so $Q_2 < Q_4$ by Lemma~\ref{lem:antitone}(2).
+\item By \textup{(A-Rev-Fwd)} on $(2, 4, 5)$ ($Q_2 < Q_4$), $V_5 < Q_4$.
+\item By \textup{(A-Rev-Fwd)} on $(3, 4, 4)$ ($V_3 < V_4$), we obtain $Q_4 < V_4 < V_5$, contradicting~(6). \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}[Both-sides bound $|\Mcirc_\pi| \le 3\,t^4$]\label{prop:M3}
+For every $5$-generated numerical semigroup $S$ of type $t \ge 1$ and every $(2, 2)$ partition $\pi$, $|\Mcirc_\pi| \le 3\, t^4$. In particular, $|\Mcirc_\pi| \le 3$ when $S$ is symmetric.
+\end{proposition}
+
+\begin{proof}
+Assume $|\Mcirc_\pi| \ge 3\, t^4 + 1$ for $\pi = (\{1, 2\}, \{3, 4\})$. By pigeonhole over $\PF(S)^4$, pick $N = 4$ distinct elements $h_1, h_2, h_3, h_4 \in \Mcirc_\pi$ sharing $(f_u, f_p, f_q, f_v) \in \PF(S)^4$. Because the $\{1, 2\}$- and $\{3, 4\}$-components of $\nabla_{h_k}$ are distinct, choose simultaneously for each $k \in \{1, 2, 3, 4\}$:
+\begin{itemize}
+\item the unique support-$\{1, 2\}$ factorization $h_k = a_k n_1 + b_k n_2$ with $a_k \ge 1$ minimal among support-$\{1, 2\}$ factorizations of $h_k$, and
+\item the unique support-$\{3, 4\}$ factorization $h_k = c_k n_3 + d_k n_4$ with $c_k \ge 1$ minimal among support-$\{3, 4\}$ factorizations of $h_k$.
+\end{itemize}
+Order the four elements as:
+\begin{itemize}
+\item \emph{A-order} $(1, 2, 3, 4)$ by strictly decreasing $a$: $a_1 > a_2 > a_3 > a_4 \ge 1$ ($1 \le b_1 < b_2 < b_3 < b_4$);
+\item \emph{B-order} $(\tau_1, \tau_2, \tau_3, \tau_4)$ (some permutation $\tau \in S_4$) by strictly decreasing $c$: $c_{\tau_1} > c_{\tau_2} > c_{\tau_3} > c_{\tau_4} \ge 1$ ($1 \le d_{\tau_1} < d_{\tau_2} < d_{\tau_3} < d_{\tau_4}$).
+\end{itemize}
+By Lemma~\ref{lem:order_rules} at $N = 4$, the four rules \textup{(A-Bwd)}, \textup{(A-Fwd)}, \textup{(A-Rev-Fwd)}, and \textup{(A-Rev-Bwd)} hold on A-order $(1, 2, 3, 4)$ for $(U, P; Q, V)$ (with antitonicity of $U, P$ on $\{1, 2, 3\}$ and $Q, V$ on $\{2, 3, 4\}$). Because $\Mcirc_{(\{1,2\},\{3,4\})}$ is invariant under swapping $\{1, 2\} \leftrightarrow \{3, 4\}$, which sends $(n_1, n_2, n_3, n_4) \mapsto (n_3, n_4, n_1, n_2)$ and swaps $(u, p, q, v) \mapsto (u, q, p, v)$, the exact same four rules \textup{(B-Bwd)}, \textup{(B-Fwd)}, \textup{(B-Rev-Fwd)}, and \textup{(B-Rev-Bwd)} hold on B-order $(\tau_1, \tau_2, \tau_3, \tau_4)$ for $(U, Q; P, V)$ (with antitonicity of $U, Q$ on $\{\tau_1, \tau_2, \tau_3\}$ and $P, V$ on $\{\tau_2, \tau_3, \tau_4\}$).
+
+\emph{Step 1 (Global phase lock and involutive normalization).}
+On A-order $(1, 2, 3, 4)$, \textup{(A-Bwd)} on $(1, 1, 2)$ forbids $U_1 > U_2 \land P_1 > P_2$, and \textup{(A-Rev-Fwd)} on $(3, 4, 4)$ forbids $Q_3 < Q_4 \land V_3 < V_4$. Moreover, if $U_1 < U_2$ then \textup{(A-Fwd)} on $(1, 2, 3)$ gives $V_3 < U_2$, forcing $V_3 < V_4$ (else \textup{(A-Rev-Bwd)} on $(2, 3, 4)$ gives $U_2 < V_3$); identically, $P_1 < P_2 \implies Q_3 < Q_4$. In particular, $U_1 < U_2$ and $P_1 < P_2$ cannot both hold (else $V_3 < V_4$ and $Q_3 < Q_4$, already forbidden), so $(U_1 - U_2, P_1 - P_2, Q_3 - Q_4, V_3 - V_4)$ is locked into exactly two phases:
+\begin{itemize}
+\item \textbf{Phase A+:} $U_1 < U_2,\; P_1 > P_2,\; Q_3 > Q_4,\; V_3 < V_4$; or
+\item \textbf{Phase A$-$:} $U_1 > U_2,\; P_1 < P_2,\; Q_3 < Q_4,\; V_3 > V_4$.
+\end{itemize}
+Identically, B-order is locked into \textbf{Phase B+} ($U_{\tau_1} < U_{\tau_2},\; Q_{\tau_1} > Q_{\tau_2},\; P_{\tau_3} > P_{\tau_4},\; V_{\tau_3} < V_{\tau_4}$) or \textbf{Phase B$-$} (all four reversed).
+
+This proved inequality system on the $16$ numbers $\{U_k, P_k, Q_k, V_k\}$ is invariant under three involutive relabelings:
+\begin{itemize}
+\item $\iota_1$: reverse A-order $(1, 2, 3, 4) \mapsto (4, 3, 2, 1)$ and swap $(U, P) \leftrightarrow (Q, V)$ (pairing \textup{A-Bwd}\,$\leftrightarrow$\,\textup{A-Rev-Fwd} and \textup{A-Fwd}\,$\leftrightarrow$\,\textup{A-Rev-Bwd}; fixes Phase A+, flips Phase B+ $\leftrightarrow$ Phase B$-$);
+\item $\iota_2$: reverse B-order $(\tau_1, \tau_2, \tau_3, \tau_4) \mapsto (\tau_4, \tau_3, \tau_2, \tau_1)$ and swap $(U, Q) \leftrightarrow (P, V)$ (fixes Phase B+, flips Phase A+ $\leftrightarrow$ Phase A$-$);
+\item $\iota_3$: swap A-order $\leftrightarrow$ B-order and swap $P \leftrightarrow Q$ (fixes both Phase A+ and Phase B+, swaps $U_2 \leftrightarrow U_{\tau_2}$).
+\end{itemize}
+Applying $\iota_2$, $\iota_1$, and $\iota_3$ as needed, assume without loss of generality \textbf{Phase A+}, \textbf{Phase B+}, and $U_{\tau_2} \le U_2$.
+
+\emph{Step 2 (Elimination of all $24$ permutations $\tau \in S_4$).}
+Set $M_P := \max_k P_k$, $M_Q := \max_k Q_k$, and $M_V := \max_k V_k$.
+\begin{enumerate}
+\item \emph{From Phase A+:} \textup{(A-Fwd)} on $(1, 2, 3)$ and $(1, 2, 4)$ gives $P_3, V_3, P_4, V_4 < U_2$; \textup{(A-Rev-Bwd)} on $(1, 3, 4)$ and $(2, 3, 4)$ gives $P_1, V_1, P_2, V_2 < Q_3$; \textup{(A-Bwd)} on $(1, 1, 2)$ gives $U_1, Q_1 < P_1 < Q_3$; and \textup{(A-Rev-Fwd)} on $(3, 4, 4)$ gives $U_4, Q_4 < V_4 < U_2$. In particular, $\max(M_P, M_V) < \max(U_2, Q_3)$.
+\item \emph{From Phase B+ ($\iota_3$-mirror):} $Q_{\tau_3}, V_{\tau_3}, Q_{\tau_4}, V_{\tau_4} < U_{\tau_2}$; $Q_{\tau_1}, V_{\tau_1}, Q_{\tau_2}, V_{\tau_2} < P_{\tau_3}$; $U_{\tau_1}, P_{\tau_1} < Q_{\tau_1} < P_{\tau_3}$; and $U_{\tau_4}, P_{\tau_4} < V_{\tau_4} < U_{\tau_2}$. In particular, $\max(M_Q, M_V) < \max(U_{\tau_2}, P_{\tau_3}) \le \max(U_2, P_{\tau_3})$. Furthermore, $P_{\tau_2} > P_{\tau_4}$ (else $P_{\tau_2} < P_{\tau_4}$ gives $V_{\tau_4} < P_{\tau_4}$ by \textup{(B-Rev-Fwd)} on $(\tau_2, \tau_4, \tau_4)$, contradicting $P_{\tau_4} < V_{\tau_4}$).
+\item \emph{Global dominance:} Since $P_{\tau_3} \le M_P < \max(U_2, Q_3)$ and $Q_3 \le M_Q < \max(U_2, P_{\tau_3})$, we have $\max(P_{\tau_3}, Q_3) < U_2$, so~(1) and~(2) immediately yield $\max(M_P, M_Q, M_V) < U_2$.
+\item \emph{Forced minimum at $P_2$:} We have $P_2 < P_3$ (else \textup{(A-Bwd)} on $(2, 2, 3)$ gives $U_2 < P_2 \le M_P < U_2$). Together with $P_1 > P_2$ (Phase A+), this yields $P_2 < \min(P_1, P_3)$.
+\item \emph{Locating $2$ and forcing $\tau_4 = 4$:} Since $U_{\tau_1} < Q_{\tau_1} \le M_Q < U_2$ and $U_{\tau_4} < V_{\tau_4} \le M_V < U_2$, element $2$ cannot be $\tau_1$ or $\tau_4$; hence $2 \in \{\tau_2, \tau_3\}$. In both cases ($2 = \tau_2$ via $P_{\tau_2} > P_{\tau_4}$ in~(2), or $2 = \tau_3$ via Phase B+'s $P_{\tau_3} > P_{\tau_4}$), we have $P_2 > P_{\tau_4}$. Since $P_2 < \min(P_1, P_3)$ and $\tau_4 \ne 2$, this forces $\tau_4 = 4$.
+\item \emph{Final three-line contradiction:}
+\begin{itemize}
+\item If $2 = \tau_3$: since $\tau_4 = 4$, we have $3 \in \{\tau_1, \tau_2\}$, so~(2) gives $Q_3 < P_{\tau_3} = P_2$, contradicting $P_2 < Q_3$ from~(1).
+\item If $2 = \tau_2$ and $(\tau_1, \tau_3) = (3, 1)$: then~(2) gives $Q_3 = Q_{\tau_1} < P_{\tau_3} = P_1$, contradicting $P_1 < Q_3$ from~(1).
+\item If $2 = \tau_2$ and $(\tau_1, \tau_3) = (1, 3)$: then~(2) gives $P_1 = P_{\tau_1} < Q_{\tau_1} = Q_1$, contradicting $Q_1 < P_1$ from~(1). \qedhere
+\end{itemize}
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:S5_60}]
+In the $10$-element cyclic matching of Theorem~\ref{thm:e5quad} (Figure~\ref{fig:matching}), apply Proposition~\ref{prop:U4} ($|\mathcal{U}_\pi| \le 4$) to the $10$ matched buckets and Proposition~\ref{prop:M3} ($|\Mcirc_\pi| \le 3$) to the $5$ unmatched buckets:
+\[
+\rho(H) \le 5 + 10 \cdot 4 + 5 \cdot 3 = 60.
+\]
+Finally, since $\kk[H]$ is a $1$-dimensional Gorenstein domain of codimension $4$, its minimal free resolution over $R = \kk[x_1, \dots, x_5]$ is self-dual ($b_0 = b_4 = 1$, $b_1 = b_3 = \rho(H)$) and has vanishing Euler characteristic $\sum_{i=0}^4 (-1)^i b_i = 0$ (as $\dim \kk[H] = 1 < 5$, so $\kk[H]$ is a torsion $R$-module), giving $b_2 = 2\rho(H) - 2 \le 118$.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Bresinsky's 1975 question---whether Gorenstein symmetry uniformly bounds the minimal presentation size of a numerical semigroup of fixed embedding dimension---turns out to have an unexpectedly nuanced answer. Rather than holding in every dimension or failing immediately after $e = 4$, finiteness persists through $e = 5$ (in fact for arbitrary Cohen--Macaulay type via the quadratic bound $\rho(S) \le 5 + 75\,t(S)^2$) and fails by $e = 8$, where every interior Betti number $b_1, \dots, b_{e-2}$ of the symmetric Boolean-cube family $H_e(m)$ diverges simultaneously over every field.
+
+The sharpest remaining question is to locate the exact threshold between $e = 5$ and $e = 8$: does $S(e)$ remain finite at $e = 6$ or $e = 7$, or does an unbounded symmetric family already exist in one of those two dimensions? Even at $e = 5$, narrowing $S(5)$ inside the finite range $[13, 60]$ (or $[13, 41]$ via~\cite[Section~8]{GoelExp})---and determining whether Bresinsky's 1979 four-sum maximum $13$ is already optimal---remains open. Equally inviting at $e = 5$ are bounding $b_2(\kk[S])$ and $b_3(\kk[S])$ for non-symmetric semigroups of bounded type and settling the reverse implication $\rho(S) \Rightarrow t(S)$ (the $e = 5$ analogue of Problem~25, matching Chomicz's recent resolution at $e = 4$~\cite{C26}), which together with bounding $b_2$ and $b_3$ would resolve Problem~24 at $e = 5$. Finally, it would be interesting to determine whether the full Betti vector of $H_8(m)$ satisfies the linear law $(1, 10m+9, 50m+16, 100m+10, 100m+10, 50m+16, 10m+9, 1)$ for all $m \ge 3$ (observed for small $m$ in~\cite[Section~7]{GoelExp}, where $b_1 = 10m + 9$ is proved for all $m \ge 2$; exact formulas for $b_2$ and $b_3$ remain open).
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{1pt}
+
+\bibitem{B75a}
+H.~Bresinsky, \emph{Symmetric semigroups of integers generated by $4$ elements}, Manuscripta Math.\ \textbf{17} (1975), no.~3, 205--219.
+
+\bibitem{B75b}
+H.~Bresinsky, \emph{On prime ideals with generic zero $x_i = t^{n_i}$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{47} (1975), 329--332.
+
+\bibitem{B79}
+H.~Bresinsky, \emph{Monomial Gorenstein ideals}, Manuscripta Math.\ \textbf{29} (1979), 159--181.
+
+\bibitem{B88}
+H.~Bresinsky, \emph{Binomial generating sets for monomial curves, with applications in $\mathbb{A}^4$}, Rend.\ Sem.\ Mat.\ Univ.\ Politec.\ Torino \textbf{46} (1988), no.~3, 353--370.
+
+\bibitem{BH97}
+W.~Bruns and J.~Herzog, \emph{Semigroup rings and simplicial complexes}, J.\ Pure Appl.\ Algebra \textbf{122} (1997), 185--208.
+
+\bibitem{BE77}
+D.~A.~Buchsbaum and D.~Eisenbud, \emph{Algebra structures for finite free resolutions, and some structure theorems for ideals of codimension~$3$}, Amer.\ J.\ Math.\ \textbf{99} (1977), 447--485.
+
+\bibitem{CM91}
+A.~Campillo and C.~Mariju\'an, \emph{Higher order relations for a numerical semigroup}, S\'em.\ Th\'eor.\ Nombres Bordeaux \textbf{3} (1991), 249--260.
+
+\bibitem{C26}
+K.~Chomicz, \emph{The type and cardinality of minimal presentations of numerical semigroups with embedding dimension four}, preprint (2026), \url{https://arxiv.org/abs/2609.04000}
+
+\bibitem{D76}
+C.~Delorme, \emph{Sous-mono\"ides d'intersection compl\`ete de $\mathbb{N}$}, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ \textbf{9} (1976), 145--154.
+
+\bibitem{E17}
+K.~Eto, \emph{Almost Gorenstein monomial curves in affine four space}, J.\ Algebra \textbf{488} (2017), 362--387.
+
+\bibitem{GS19}
+P.~Gimenez and H.~Srinivasan, \emph{The structure of the minimal free resolution of semigroup rings obtained by gluing}, J.\ Pure Appl.\ Algebra \textbf{223} (2019), no.~4, 1411--1426.
+
+\bibitem{GoelExp}
+D.~Goel, \emph{Bresinsky's problem (1975) has a negative answer, and other miscellanea}, expanded version (2026), \url{https://doi.org/10.5281/zenodo.24633631}
+
+\bibitem{H70}
+J.~Herzog, \emph{Generators and relations of abelian semigroups and semigroup rings}, Manuscripta Math.\ \textbf{3} (1970), 175--193.
+
+\bibitem{HW19}
+J.~Herzog and K.~Watanabe, \emph{Almost symmetric numerical semigroups}, Semigroup Forum \textbf{98} (2019), 589--630.
+
+\bibitem{K70}
+E.~Kunz, \emph{The value-semigroup of a one-dimensional Gorenstein ring}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{25} (1970), 748--751.
+
+\bibitem{M23}
+A.~Moscariello, \emph{On the boundedness of the type of an almost Gorenstein monomial curve in $\mathbb{A}^5$}, Comm.\ Algebra \textbf{51} (2023), no.~3, 1179--1185.
+
+\bibitem{MS25b}
+A.~Moscariello and A.~Sammartano, \emph{Open problems on relations of numerical semigroups}, in \emph{Recent Progress in Ring and Factorization Theory}, Springer Proc.\ Math.\ Stat., Vol.~477, Springer, 2025, pp.~365--380; updated as \url{https://arxiv.org/abs/2406.00790}
+
+\bibitem{MS21}
+A.~Moscariello and F.~Strazzanti, \emph{Nearly Gorenstein vs almost Gorenstein affine monomial curves}, Mediterr.\ J.\ Math.\ \textbf{18} (2021), 127.
+
+\bibitem{MS25c}
+A.~Moscariello and F.~Strazzanti, \emph{Nearly Gorenstein numerical semigroups with five generators have bounded type}, Comm.\ Algebra \textbf{53} (2025), no.~10, 4041--4052.
+
+\bibitem{R96}
+J.~C.~Rosales, \emph{An algorithmic method to compute a minimal relation for any numerical semigroup}, Int.\ J.\ Algebra Comput.\ \textbf{6} (1996), no.~4, 441--455.
+
+\bibitem{R97}
+J.~C.~Rosales, \emph{On presentations of subsemigroups of $\mathbb{N}^n$}, Semigroup Forum \textbf{55} (1997), no.~2, 152--159.
+
+\bibitem{RGS09}
+J.~C.~Rosales and P.~A.~Garc\'ia-S\'anchez, \emph{Numerical Semigroups}, Developments in Mathematics, Vol.~20, Springer, New York, 2009.
+
+\bibitem{S18}
+D.~I.~Stamate, \emph{Betti numbers for numerical semigroup rings}, in \emph{Multigraded Algebra and Applications}, Springer Proc.\ Math.\ Stat., Vol.~238, Springer, 2018, pp.~133--157.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,218 @@
+\begin{figure}[p!]
+\centering
+\begin{tikzpicture}[scale=0.86, transform shape, font=\footnotesize, >=stealth]
+
+\definecolor{holdsG}{RGB}{42,157,86}
+\definecolor{holdsLight}{RGB}{212,240,221}
+\definecolor{partG}{RGB}{246,214,132}
+\definecolor{failsR}{RGB}{201,58,52}
+\definecolor{failsLight}{RGB}{249,218,216}
+\definecolor{unkGrey}{gray}{0.84}
+\definecolor{frameC}{gray}{0.25}
+
+\begin{scope}[shift={(0.0, 15.45)}]
+  \draw[fill=holdsG, draw=black, line width=0.5pt] (0.0, 0.0) rectangle (0.34, 0.26);
+  \node[anchor=west, font=\scriptsize] at (0.42, 0.13) {\textbf{Holds / Finite}};
+  \draw[fill=partG, draw=black, line width=0.5pt] (3.15, 0.0) rectangle (3.49, 0.26);
+  \node[anchor=west, font=\scriptsize] at (3.57, 0.13) {\textbf{Partial} (some degrees / directions)};
+  \draw[fill=failsR, draw=black, line width=0.5pt] (8.65, 0.0) rectangle (8.99, 0.26);
+  \node[anchor=west, font=\scriptsize] at (9.07, 0.13) {\textbf{Fails / Ruled out}};
+  \draw[fill=unkGrey, draw=black, line width=0.5pt] (12.35, 0.0) rectangle (12.69, 0.26);
+  \node[anchor=west, font=\scriptsize] at (12.77, 0.13) {\textbf{Open} (unknown)};
+\end{scope}
+
+\node[anchor=west, font=\small\bfseries] at (0, 14.88) {(a) Bresinsky's Problem (1975): Is $S(e) := \sup\{\rho(H) : H \text{ symmetric},\; \operatorname{edim}(H)=e\} < \infty$?};
+
+\def\yHdr{14.15}
+\def\yBef{12.65}
+\def\yAft{11.00}
+\def\hRow{1.36}
+
+\node[font=\scriptsize\bfseries] at (3.025, \yHdr+0.20) {$e = 3$};
+\node[font=\scriptsize\bfseries] at (4.50, \yHdr+0.20) {$e = 4$};
+\node[font=\scriptsize\bfseries] at (6.625, \yHdr+0.20) {$e = 5$};
+\node[font=\scriptsize\bfseries] at (8.525, \yHdr+0.20) {$e = 6$};
+\node[font=\scriptsize\bfseries] at (9.575, \yHdr+0.20) {$e = 7$};
+\node[font=\scriptsize\bfseries] at (12.475, \yHdr+0.20) {All $e \ge 8\;\;(e = 8, 9, 10, \dots)$};
+
+\node[anchor=east, align=right, font=\scriptsize] at (2.15, \yBef+0.68) {\textbf{Before}\\[-1pt]1975--2026\\[-1pt]{\tiny (51 years open)}};
+
+\fill[holdsLight] (2.30, \yBef) rectangle (5.25, \yBef+\hRow);
+\fill[unkGrey]    (5.25, \yBef) rectangle (14.85, \yBef+\hRow);
+
+\draw[frameC, line width=0.6pt] (2.30, \yBef) rectangle (14.85, \yBef+\hRow);
+\foreach \x in {3.75, 5.25, 8.00, 9.05, 10.10} {
+  \draw[frameC, thin] (\x, \yBef) -- (\x, \yBef+\hRow);
+}
+
+\node[align=center, font=\scriptsize] at (3.025, \yBef+0.68) {$S(3)=2$\\[-1pt]{\tiny Herzog}\\[-2pt]{\tiny 1970}};
+\node[align=center, font=\scriptsize] at (4.50, \yBef+0.68) {$S(4)=5$\\[-1pt]{\tiny Bresinsky}\\[-2pt]{\tiny 1975}};
+\node[align=center, font=\scriptsize] at (6.625, \yBef+0.68) {\textbf{Open}\\[-1pt]{\tiny ($S(5) \ge 13$; $\le 13$ with}\\[-2pt]{\tiny $4$-sum, Bresinsky '79)}};
+\node[align=center, font=\scriptsize] at (8.525, \yBef+0.68) {Open};
+\node[align=center, font=\scriptsize] at (9.575, \yBef+0.68) {Open};
+\node[align=center, font=\scriptsize] at (12.475, \yBef+0.68) {\textbf{Open for all $e \ge 8$}\\[-1pt]{\tiny (no finite bound and no}\\[-2pt]{\tiny counterexample known)}};
+
+\node[anchor=east, align=right, font=\scriptsize] at (2.15, \yAft+0.68) {\textbf{After}\\[-1pt]\textbf{This paper}\\[-1pt]{\tiny (2026)}};
+
+\fill[holdsLight] (2.30, \yAft) rectangle (5.25, \yAft+\hRow);
+\fill[holdsG]     (5.25, \yAft) rectangle (8.00, \yAft+\hRow);
+\fill[unkGrey]    (8.00, \yAft) rectangle (10.10, \yAft+\hRow);
+\fill[failsR]     (10.10, \yAft) rectangle (14.85, \yAft+\hRow);
+
+\draw[black, line width=0.8pt] (2.30, \yAft) rectangle (14.85, \yAft+\hRow);
+\foreach \x in {3.75, 5.25, 8.00, 9.05, 10.10} {
+  \draw[black, thin] (\x, \yAft) -- (\x, \yAft+\hRow);
+}
+
+\node[align=center, font=\scriptsize] at (3.025, \yAft+0.68) {$S(3)=2$};
+\node[align=center, font=\scriptsize] at (4.50, \yAft+0.68) {$S(4)=5$};
+\node[align=center, font=\scriptsize, text=white] at (6.625, \yAft+0.68) {\textbf{FINITE}\\[-1pt]$13 \le S(5) \le 60$\\[-1pt]{\tiny (Theorem~\ref*{thm:S5_60})}};
+\node[align=center, font=\scriptsize] at (8.525, \yAft+0.68) {\textbf{Open}};
+\node[align=center, font=\scriptsize] at (9.575, \yAft+0.68) {\textbf{Open}};
+\node[align=center, font=\scriptsize, text=white] at (12.475, \yAft+0.68) {\textbf{INFINITE: $S(e) = \infty$}\\[-1pt]$\rho(H_e(m)) \ge m + e - 9 \to \infty$\\[-1pt]{\tiny (all $b_i \to \infty$, $1 \le i \le e-2$)}};
+
+\draw[->, very thick, holdsG] (6.625, \yBef-0.04) -- (6.625, \yAft+\hRow+0.04);
+\draw[->, very thick, failsR] (12.475, \yBef-0.04) -- (12.475, \yAft+\hRow+0.04);
+
+\node[anchor=west, font=\small\bfseries] at (0, 10.22) {(b) Resolution of $S(5)$: collapsing $[13, \infty]$ (open since 1975; lower bound $13$ since 1979) to $[13, 60]$};
+
+\def\ySbef{9.26}
+\def\ySaft{8.38}
+\def\hBar{0.58}
+
+\node[anchor=east, align=right, font=\scriptsize] at (2.15, \ySbef+0.29) {\textbf{Before}\\[-2pt]{\tiny (Bresinsky '79)}};
+\fill[failsLight] (2.30, \ySbef) rectangle (4.10, \ySbef+\hBar);
+\fill[unkGrey]    (4.10, \ySbef) rectangle (14.85, \ySbef+\hBar);
+\draw[frameC, line width=0.6pt] (2.30, \ySbef) rectangle (14.85, \ySbef+\hBar);
+\draw[black, line width=1.4pt] (4.10, \ySbef-0.07) -- (4.10, \ySbef+\hBar+0.07);
+\node[font=\tiny, text=failsR!85!black] at (3.20, \ySbef+0.29) {$< 13$ ruled out};
+\node[font=\scriptsize] at (9.48, \ySbef+0.29) {Unbounded range: $13 \le S(5) \le \infty$ (could be infinite)};
+
+\node[anchor=east, align=right, font=\scriptsize] at (2.15, \ySaft+0.29) {\textbf{After}\\[-2pt]{\tiny This paper}};
+\fill[failsLight] (2.30, \ySaft) rectangle (4.10, \ySaft+\hBar);
+\fill[unkGrey]    (4.10, \ySaft) rectangle (8.80, \ySaft+\hBar);
+\fill[failsR]     (8.80, \ySaft) rectangle (14.85, \ySaft+\hBar);
+\draw[black, line width=0.8pt] (2.30, \ySaft) rectangle (14.85, \ySaft+\hBar);
+\draw[black, line width=1.4pt] (4.10, \ySaft-0.07) -- (4.10, \ySaft+\hBar+0.07);
+\draw[holdsG, line width=2.2pt] (8.80, \ySaft-0.09) -- (8.80, \ySaft+\hBar+0.09);
+\node[font=\tiny, text=failsR!85!black] at (3.20, \ySaft+0.29) {$< 13$ ruled out};
+\node[font=\scriptsize\bfseries] at (6.45, \ySaft+0.29) {Remaining range $[13, 60]$};
+\node[font=\scriptsize, text=white] at (11.82, \ySaft+0.29) {\textbf{Ruled out by Theorem~\ref*{thm:S5_60}: $S(5) \le 60$}};
+
+\draw[black, thin] (2.30, \ySaft-0.18) -- (14.85, \ySaft-0.18);
+\foreach \x/\lbl in {2.30/$0$, 4.10/$13$, 8.80/$60$ {\tiny(proved cap)}, 14.85/$\infty$} {
+  \draw[black, thin] (\x, \ySaft-0.12) -- (\x, \ySaft-0.24) node[below, font=\scriptsize] {\lbl};
+}
+
+\node[anchor=west, font=\small\bfseries] at (0, 7.22) {(c) Before and after on three open problems in the Moscariello--Sammartano survey (2025)};
+
+\def\xL{3.95}
+\def\xC{5.95}
+\def\xD{9.15}
+\def\xE{10.25}
+\def\xR{14.85}
+
+\def\hBef{0.84}
+\def\hAft{0.96}
+\def\gBA{0.15}
+\def\gBlk{0.20}
+
+\node[font=\scriptsize\bfseries] at (4.95, 6.78) {$e \in \{3, 4\}$};
+\node[font=\scriptsize\bfseries] at (7.55, 6.78) {$e = 5$};
+\node[font=\scriptsize\bfseries] at (9.70, 6.78) {$e \in \{6, 7\}$};
+\node[font=\scriptsize\bfseries] at (12.55, 6.78) {All $e \ge 8$};
+
+\def\yOneB{5.64}
+\pgfmathsetmacro{\yOneA}{\yOneB-\gBA-\hAft}
+\pgfmathsetmacro{\yOneMid}{(\yOneB+\hBef+\yOneA)/2}
+\node[anchor=east, align=right, font=\scriptsize] at (2.92, \yOneMid) {\textbf{Problem 17}\\[-1pt]Bresinsky (1975)\\[-1pt]{\tiny Symmetric $S(e) < \infty$?}};
+\node[anchor=east, font=\tiny, text=frameC] at (3.85, \yOneB+0.42) {Before};
+\node[anchor=east, font=\tiny\bfseries]     at (3.85, \yOneA+0.48) {After};
+
+\fill[holdsLight] (\xL, \yOneB) rectangle (\xC, \yOneB+\hBef);
+\fill[unkGrey]    (\xC, \yOneB) rectangle (\xR, \yOneB+\hBef);
+\draw[frameC, line width=0.55pt] (\xL, \yOneB) rectangle (\xR, \yOneB+\hBef);
+\foreach \x in {\xC, \xD, \xE} {\draw[frameC, thin] (\x, \yOneB) -- (\x, \yOneB+\hBef);}
+\node[align=center, font=\tiny] at (4.95, \yOneB+0.42) {$S(3)=2$\\[1pt]$S(4)=5$};
+\node[align=center, font=\tiny] at (7.55, \yOneB+0.42) {\textbf{Open}\\[1pt]($S(5)\ge 13$; $\le 13$ w/ $4$-sum)};
+\node[align=center, font=\tiny] at (9.70, \yOneB+0.42) {Open};
+\node[align=center, font=\tiny] at (12.55, \yOneB+0.42) {\textbf{Open} (no bound, no counterexample)};
+
+\fill[holdsLight] (\xL, \yOneA) rectangle (\xC, \yOneA+\hAft);
+\fill[holdsG]     (\xC, \yOneA) rectangle (\xD, \yOneA+\hAft);
+\fill[unkGrey]    (\xD, \yOneA) rectangle (\xE, \yOneA+\hAft);
+\fill[failsR]     (\xE, \yOneA) rectangle (\xR, \yOneA+\hAft);
+\draw[black, line width=0.75pt] (\xL, \yOneA) rectangle (\xR, \yOneA+\hAft);
+\foreach \x in {\xC, \xD, \xE} {\draw[black, thin] (\x, \yOneA) -- (\x, \yOneA+\hAft);}
+\node[align=center, font=\scriptsize] at (4.95, \yOneA+0.48) {$S(3)=2$\\[-1pt]$S(4)=5$};
+\node[align=center, font=\scriptsize, text=white] at (7.55, \yOneA+0.48) {\textbf{HOLDS}\\[-1pt]$13 \le S(5) \le 60$};
+\node[align=center, font=\scriptsize] at (9.70, \yOneA+0.48) {Open};
+\node[align=center, font=\scriptsize, text=white] at (12.55, \yOneA+0.48) {\textbf{FAILS:} $S(e) = \infty$\\[-1pt]{\tiny via $H_e(m)$ with $t(H_e(m))=1$}};
+
+\draw[->, thick, holdsG] (7.55, \yOneB-0.02) -- (7.55, \yOneA+\hAft+0.02);
+\draw[->, thick, failsR] (12.55, \yOneB-0.02) -- (12.55, \yOneA+\hAft+0.02);
+
+\pgfmathsetmacro{\yTwoB}{\yOneA-\gBlk-\hBef}
+\pgfmathsetmacro{\yTwoA}{\yTwoB-\gBA-\hAft}
+\pgfmathsetmacro{\yTwoMid}{(\yTwoB+\hBef+\yTwoA)/2}
+\node[anchor=east, align=right, font=\scriptsize] at (2.92, \yTwoMid) {\textbf{Problem 22}\\[-1pt]Stamate (2018)\\[-1pt]{\tiny Almost-sym.\ / nearly Gor.\ $b_i$}};
+\node[anchor=east, font=\tiny, text=frameC] at (3.85, \yTwoB+0.42) {Before};
+\node[anchor=east, font=\tiny\bfseries]     at (3.85, \yTwoA+0.48) {After};
+
+\fill[holdsLight] (\xL, \yTwoB) rectangle (\xC, \yTwoB+\hBef);
+\fill[unkGrey]    (\xC, \yTwoB) rectangle (\xR, \yTwoB+\hBef);
+\draw[frameC, line width=0.55pt] (\xL, \yTwoB) rectangle (\xR, \yTwoB+\hBef);
+\foreach \x in {\xC, \xD, \xE} {\draw[frameC, thin] (\x, \yTwoB) -- (\x, \yTwoB+\hBef);}
+\node[align=center, font=\tiny] at (4.95, \yTwoB+0.42) {Bounded\\[0pt]Eto '17; HW '19;\\[0pt]MS '21 + B '88};
+\node[align=center, font=\tiny] at (7.55, \yTwoB+0.42) {\textbf{Open} for $\rho, b_2, b_3$\\[1pt](type bounded~\cite{M23,MS25c})};
+\node[align=center, font=\tiny] at (9.70, \yTwoB+0.42) {Open};
+\node[align=center, font=\tiny] at (12.55, \yTwoB+0.42) {\textbf{Open} for all $e \ge 8$ and all $i$};
+
+\fill[holdsLight] (\xL, \yTwoA) rectangle (\xC, \yTwoA+\hAft);
+\fill[partG]      (\xC, \yTwoA) rectangle (\xD, \yTwoA+\hAft);
+\fill[unkGrey]    (\xD, \yTwoA) rectangle (\xE, \yTwoA+\hAft);
+\fill[failsR]     (\xE, \yTwoA) rectangle (\xR, \yTwoA+\hAft);
+\draw[black, line width=0.75pt] (\xL, \yTwoA) rectangle (\xR, \yTwoA+\hAft);
+\foreach \x in {\xC, \xD, \xE} {\draw[black, thin] (\x, \yTwoA) -- (\x, \yTwoA+\hAft);}
+\node[align=center, font=\scriptsize] at (4.95, \yTwoA+0.48) {Bounded};
+\node[align=center, font=\scriptsize, text=black] at (7.55, \yTwoA+0.48) {\textbf{PARTIAL} {\tiny(both classes)}\\[0pt]$\rho \le 16{,}779{,}680$ ($i=1$)\\[0pt]{\tiny (middle degrees $b_2, b_3$ open)}};
+\node[align=center, font=\scriptsize] at (9.70, \yTwoA+0.48) {Open};
+\node[align=center, font=\scriptsize, text=white] at (12.55, \yTwoA+0.48) {\textbf{FAILS for ALL $1 \le i \le e-2$}\\[-1pt]$b_i(\Bbbk[H_e(m)]) \ge m - 3 \to \infty$};
+
+\draw[->, thick, partG!65!black] (7.55, \yTwoB-0.02) -- (7.55, \yTwoA+\hAft+0.02);
+\draw[->, thick, failsR]         (12.55, \yTwoB-0.02) -- (12.55, \yTwoA+\hAft+0.02);
+
+\pgfmathsetmacro{\yThreeB}{\yTwoA-\gBlk-\hBef}
+\pgfmathsetmacro{\yThreeA}{\yThreeB-\gBA-\hAft}
+\pgfmathsetmacro{\yThreeMid}{(\yThreeB+\hBef+\yThreeA)/2}
+\node[anchor=east, align=right, font=\scriptsize] at (2.92, \yThreeMid) {\textbf{Problem 24}\\[-1pt]Uniform Boundedness\\[-1pt]{\tiny All $B_i(\mathcal{F})$ finite or all $\infty$?}};
+\node[anchor=east, font=\tiny, text=frameC] at (3.85, \yThreeB+0.42) {Before};
+\node[anchor=east, font=\tiny\bfseries]     at (3.85, \yThreeA+0.48) {After};
+
+\fill[holdsLight] (\xL, \yThreeB) rectangle (\xC, \yThreeB+\hBef);
+\fill[unkGrey]    (\xC, \yThreeB) rectangle (\xR, \yThreeB+\hBef);
+\draw[frameC, line width=0.55pt] (\xL, \yThreeB) rectangle (\xR, \yThreeB+\hBef);
+\foreach \x in {\xC, \xD, \xE} {\draw[frameC, thin] (\x, \yThreeB) -- (\x, \yThreeB+\hBef);}
+\node[align=center, font=\tiny] at (4.95, \yThreeB+0.42) {Holds\\[0pt]Bresinsky 1988;\\[0pt]Chomicz 2026};
+\node[align=center, font=\tiny] at (7.55, \yThreeB+0.42) {\textbf{Open}\\[1pt](no $t \Rightarrow \rho$ bound)};
+\node[align=center, font=\tiny] at (9.70, \yThreeB+0.42) {Open};
+\node[align=center, font=\tiny] at (12.55, \yThreeB+0.42) {\textbf{Open} for all $e \ge 8$};
+
+\fill[holdsLight] (\xL, \yThreeA) rectangle (\xC, \yThreeA+\hAft);
+\fill[partG]      (\xC, \yThreeA) rectangle (\xD, \yThreeA+\hAft);
+\fill[unkGrey]    (\xD, \yThreeA) rectangle (\xE, \yThreeA+\hAft);
+\fill[failsR]     (\xE, \yThreeA) rectangle (\xR, \yThreeA+\hAft);
+\draw[black, line width=0.75pt] (\xL, \yThreeA) rectangle (\xR, \yThreeA+\hAft);
+\foreach \x in {\xC, \xD, \xE} {\draw[black, thin] (\x, \yThreeA) -- (\x, \yThreeA+\hAft);}
+\node[align=center, font=\scriptsize] at (4.95, \yThreeA+0.48) {Holds};
+\node[align=center, font=\scriptsize, text=black] at (7.55, \yThreeA+0.48) {\textbf{PARTIAL} ($t \Rightarrow \rho$)\\[0pt]$\rho(S) \le 5 + 75\,t^2$\\[0pt]{\tiny ($b_2, b_3$ \& $\rho \Rightarrow t$ open)}};
+\node[align=center, font=\scriptsize] at (9.70, \yThreeA+0.48) {Open};
+\node[align=center, font=\scriptsize, text=white] at (12.55, \yThreeA+0.48) {\textbf{FAILS for ALL $1 \le i \le e-2$}\\[-1pt]$B_{e-1}=1 < \infty$, each interior $B_i = \infty$};
+
+\draw[->, thick, partG!65!black] (7.55, \yThreeB-0.02) -- (7.55, \yThreeA+\hAft+0.02);
+\draw[->, thick, failsR]         (12.55, \yThreeB-0.02) -- (12.55, \yThreeA+\hAft+0.02);
+
+\end{tikzpicture}
+\caption{Landscape of Bresinsky's problem (1975) and its companion questions before and after this paper. Dark green marks new full positive finiteness results, light green marks previously known positive results, amber marks partial progress (specific degrees or one-way implications), red marks disproofs or ruled-out regions, and grey marks open cases. \textbf{(a)}~Before this paper, $S(e)$ was known only for $e \le 4$, leaving all $e \ge 5$ open for 51 years. We prove $S(5) \le 60$ (Theorem~\ref{thm:S5_60}) and $S(e) = \infty$ for every $e \ge 8$ (Theorem~\ref{thm:S8}), leaving only $e \in \{6, 7\}$ open. \textbf{(b)}~The unbounded range $[13, \infty]$ for $S(5)$ (open since 1975, with lower bound $13$ since 1979) collapses to $[13, 60]$: values below $13$ are ruled out by Bresinsky's 1979 examples (light red) and values above $60$ are ruled out by Theorem~\ref{thm:S5_60} (dark red, green boundary bar at $60$). \textbf{(c)}~Before-and-after impact on Problems~17, 22 (Betti bounds for almost-symmetric and nearly Gorenstein semigroups), and 24 (whether the Betti suprema $B_i(\mathcal{F})$ of a fixed-$e$ family $\mathcal{F}$ are all finite or all infinite) of the Moscariello--Sammartano survey~\cite{MS25b}: all three were open across $e \ge 5$ (except the type bounds $t \le 473$~\cite{M23} and $t \le 40$~\cite{MS25c} for Problem~22 at $e=5$); this paper proves full or partial positive bounds at $e=5$ (bounding $\rho$ across both Problem~22 classes, leaving only $b_2, b_3$ open), disproves Problem~17 for all $e \ge 8$, and disproves Problems~22 and~24 in every interior degree $1 \le i \le e-2$ for all $e \ge 8$.}
+\label{fig:survey}
+\end{figure}

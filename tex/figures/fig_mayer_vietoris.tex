@@ -1,0 +1,82 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.92, >=stealth, font=\footnotesize]
+
+\definecolor{colU1}{RGB}{201,58,52}
+\definecolor{colU2}{RGB}{32,110,168}
+\definecolor{colInt}{RGB}{42,157,86}
+
+\begin{scope}[shift={(0,0)}]
+  \node[font=\scriptsize\bfseries, align=center] at (2.2, 3.55) {$\Delta_{y_1(L_1)}$ ($2 \le L_1 \le m-1$):\\[-1pt]{\normalfont $U_1 \cap U_2 = \{\emptyset, \{0\}, \{4\}\} \cong S^0 \implies \widetilde{H}_1 \cong \Bbbk$}};
+
+  \coordinate (v0) at (1.55, 2.25);
+  \coordinate (v4) at (1.55, 0.55);
+  \coordinate (v1) at (0.15, 1.40);
+  \coordinate (v5) at (0.88, 1.40);
+  \coordinate (v2) at (3.65, 2.40);
+  \coordinate (v6) at (3.65, 0.40);
+
+  \fill[colU1!18] (v0)--(v1)--(v5)--cycle;
+  \fill[colU1!18] (v4)--(v1)--(v5)--cycle;
+  \fill[colU2!16] (v0)--(v2)--(v6)--(v4)--cycle;
+
+  \draw[colU1, thick] (v0)--(v1)--(v4)--(v5)--(v0);
+  \draw[colU1, thick] (v1)--(v5);
+  \draw[colU2, thick] (v0)--(v2)--(v6)--(v4)--(v0);
+  \draw[colU2, dashed] (v0)--(v6);
+  \draw[colU2, dashed] (v4)--(v2);
+
+  \foreach \pt/\lbl/\pos/\col in {
+    v1/{$1$}/{left}/colU1,
+    v5/{$5$}/{below}/colU1,
+    v2/{$2$}/{right}/colU2,
+    v6/{$6$}/{right}/colU2%
+  } {
+    \filldraw[fill=\col, draw=black, thick] (\pt) circle (2.5pt);
+    \node[\pos=2.5pt, font=\scriptsize] at (\pt) {\lbl};
+  }
+  \filldraw[fill=colInt, draw=black, line width=1pt] (v0) circle (3.5pt);
+  \node[above=3pt, font=\scriptsize\bfseries, colInt!80!black] at (v0) {$0$};
+  \filldraw[fill=colInt, draw=black, line width=1pt] (v4) circle (3.5pt);
+  \node[below=3pt, font=\scriptsize\bfseries, colInt!80!black] at (v4) {$4$};
+
+  \node[font=\scriptsize, colU1!85!black, anchor=east] at (1.15, 2.75) {$U_1$ (cone, apex $1$)};
+  \node[font=\scriptsize, colU2!85!black, anchor=west] at (2.40, 2.82) {$U_2$ ($3$-simplex)};
+  \node[font=\scriptsize\bfseries, colInt!80!black, align=center] at (1.80, -0.35) {$U_1 \cap U_2 \cong S^0$ (two isolated vertices)};
+\end{scope}
+
+\begin{scope}[shift={(7.1,0)}]
+  \node[font=\scriptsize\bfseries, align=center] at (2.3, 3.55) {$\Delta_{y_2(L_1)}$ ($3 \le L_1 \le m-1$):\\[-1pt]{\normalfont $U_1 \cap U_2 = C_4(\{0,1,4,5\}) \implies \widetilde{H}_2 \cong \Bbbk$}};
+
+  \coordinate (c0) at (2.3, 2.55);
+  \coordinate (c1) at (0.75, 1.40);
+  \coordinate (c4) at (2.3, 0.25);
+  \coordinate (c5) at (3.85, 1.40);
+
+  \fill[colU1!12] (c0)--(c1)--(c5)--cycle;
+  \fill[colU1!12] (c4)--(c1)--(c5)--cycle;
+
+  \draw[colU1, dashed, thick] (c1)--(c5);
+  \draw[colU2, dashed, thick] (c0) to[bend left=14] (c4);
+  \node[font=\tiny, colU1, fill=white, fill opacity=0.92, text opacity=1, inner sep=1pt] at (1.88, 1.62) {in $U_1$ only};
+  \node[font=\tiny, colU2, fill=white, fill opacity=0.92, text opacity=1, inner sep=1pt] at (2.30, 0.88) {in $U_2$ only};
+
+  \draw[colInt, line width=2.4pt] (c0)--(c1)--(c4)--(c5)--cycle;
+
+  \foreach \pt/\lbl/\pos in {
+    c0/{$0$}/{above},
+    c1/{$1$}/{left},
+    c4/{$4$}/{below},
+    c5/{$5$}/{right}%
+  } {
+    \filldraw[fill=colInt, draw=black, line width=1pt] (\pt) circle (3.5pt);
+    \node[\pos=3pt, font=\scriptsize\bfseries, colInt!80!black] at (\pt) {\lbl};
+  }
+
+  \node[font=\scriptsize\bfseries, colInt!80!black, align=center] at (2.3, -0.35) {$U_1 \cap U_2 = C_4$ (hollow $4$-cycle)};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Mayer--Vietoris mechanism proving simultaneous divergence of $b_2(\Bbbk[H_8(m)])$ and $b_3(\Bbbk[H_8(m)])$. Both subcomplexes $U_1$ (cone with apex~$1$) and $U_2$ (cone with apex~$0$) are contractible. \textbf{Left:} For each $y_1(L_1)$ ($2 \le L_1 \le m-1$), the intersection $U_1 \cap U_2$ consists of the two isolated vertices $\{0\}$ and $\{4\}$ ($S^0$), creating a $1$-dimensional loop and yielding $\widetilde{H}_1(\Delta_{y_1(L_1)}; \Bbbk) \cong \Bbbk$. \textbf{Right:} For each $y_2(L_1)$ ($3 \le L_1 \le m-1$), diagonal $\{1,5\}$ belongs only to $U_1$ (since $|I \cap \{1,3,5,7\}| \le 1$ in $U_2$) and diagonal $\{0,4\}$ belongs only to $U_2$ (since $|I \cap \{0,4\}| \le 1$ in $U_1$), leaving the hollow $4$-cycle $C_4$ as $U_1 \cap U_2$, which creates a $2$-dimensional cavity and yields $\widetilde{H}_2(\Delta_{y_2(L_1)}; \Bbbk) \cong \Bbbk$.}
+\label{fig:mayer_vietoris}
+\end{figure}

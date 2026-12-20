@@ -1,0 +1,61 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.90, >=stealth, font=\footnotesize]
+
+\definecolor{adjC}{RGB}{32,110,168}
+\definecolor{diagC}{RGB}{198,82,36}
+\definecolor{unmC}{RGB}{42,157,86}
+
+\begin{scope}[shift={(0,0)}]
+  \node[font=\scriptsize\bfseries, align=center] at (0, 2.22) {5 \texttt{adj\,|\,adj} Buckets\\[-1pt]{\tiny $\mathcal{U}_\pi = \Mcirc_\pi \sqcup \mathcal{N}_{\{i,i+1\}}$}\\[1pt]{\tiny $\pi = (\{i,i+1\},\{i+2,i+3\})$}};
+  \foreach \k/\ang in {1/90, 2/18, 3/-54, 4/-126, 5/162} {
+    \coordinate (A\k) at (\ang:1.15cm);
+  }
+  \draw[gray!35, thin] (A1)--(A2)--(A3)--(A4)--(A5)--(A1);
+  \draw[adjC, line width=2.4pt] (A1)--(A2);
+  \draw[adjC, line width=2.4pt, densely dashed] (A3)--(A4);
+  \foreach \k/\ang in {1/90, 2/18, 3/-54, 4/-126, 5/162} {
+    \filldraw[fill=white, draw=black, thick] (A\k) circle (6.2pt) node[font=\scriptsize] {$\k$};
+  }
+  \node[left=7pt, font=\tiny, text=gray!70!black] at (A5) {omitted};
+  \node[font=\scriptsize, align=center] at (0, -1.92) {$5$ rotations mod $5$: each $\le 5t^2$\\[-1pt]{\tiny ($\le 4$ at $t=1$)}};
+\end{scope}
+
+\begin{scope}[shift={(5.15,0)}]
+  \node[font=\scriptsize\bfseries, align=center] at (0, 2.22) {5 \texttt{diag\,|\,diag} Buckets\\[-1pt]{\tiny $\mathcal{U}_\pi = \Mcirc_\pi \sqcup \mathcal{N}_{\{i,i+2\}}$}\\[1pt]{\tiny $\pi = (\{i,i+2\},\{i+1,i+4\})$}};
+  \foreach \k/\ang in {1/90, 2/18, 3/-54, 4/-126, 5/162} {
+    \coordinate (B\k) at (\ang:1.15cm);
+  }
+  \draw[gray!35, thin] (B1)--(B2)--(B3)--(B4)--(B5)--(B1);
+  \draw[diagC, line width=2.4pt] (B1)--(B3);
+  \draw[diagC, line width=2.4pt, densely dashed] (B2)--(B5);
+  \foreach \k/\ang in {1/90, 2/18, 3/-54, 4/-126, 5/162} {
+    \filldraw[fill=white, draw=black, thick] (B\k) circle (6.2pt) node[font=\scriptsize] {$\k$};
+  }
+  \node[left=7pt, font=\tiny, text=gray!70!black] at (B4) {omitted};
+  \node[font=\scriptsize, align=center] at (0, -1.92) {$5$ rotations mod $5$: each $\le 5t^2$\\[-1pt]{\tiny ($\le 4$ at $t=1$)}};
+\end{scope}
+
+\begin{scope}[shift={(10.30,0)}]
+  \node[font=\scriptsize\bfseries, align=center] at (0, 2.22) {5 Unmatched \texttt{adj\,|\,diag} Buckets\\[-1pt]{\tiny $\Mcirc_\pi$ (unmatched)}\\[1pt]{\tiny $\pi = (\{i,i+1\},\{i+2,i+4\})$}};
+  \foreach \k/\ang in {1/90, 2/18, 3/-54, 4/-126, 5/162} {
+    \coordinate (C\k) at (\ang:1.15cm);
+  }
+  \draw[gray!35, thin] (C1)--(C2)--(C3)--(C4)--(C5)--(C1);
+  \draw[unmC, line width=2.4pt] (C1)--(C2);
+  \draw[unmC, line width=2.4pt, densely dashed] (C3)--(C5);
+  \foreach \k/\ang in {1/90, 2/18, 3/-54, 4/-126, 5/162} {
+    \filldraw[fill=white, draw=black, thick] (C\k) circle (6.2pt) node[font=\scriptsize] {$\k$};
+  }
+  \node[left=7pt, font=\tiny, text=gray!70!black] at (C4) {omitted};
+  \node[font=\scriptsize, align=center] at (0, -1.92) {$5$ rotations mod $5$: each $\le 5t^2$\\[-1pt]{\tiny ($\le 3$ at $t=1$)}};
+\end{scope}
+
+\draw[rounded corners=3pt, fill=gray!5, draw=gray!50] (-2.60, -3.45) rectangle (12.90, -2.42);
+\node[font=\scriptsize, align=center] at (5.15, -2.93) {\textbf{All $15$ $(2,2)$ partitions and all $10$ $(2,3)$ partitions covered by $15$ buckets:}\\[2pt]
+General type $t \ge 1$:\; $\rho(S) \le 5 + 15\cdot 5t^2 = 5 + 75t^2$;\quad Symmetric ($t=1$):\; $S(5) \le 5 + 10\cdot 4 + 5\cdot 3 = 60$.};
+
+\end{tikzpicture}
+\caption{The explicit 10-element cyclic matching on $\{1,2,3,4,5\}$ modulo~$5$ (illustrated at $i=1$). The ten $(2,3)$ support partitions (indexed by their $2$-element component, shown solid) match injectively to ten distinct $(2,2)$ partitions---five \texttt{adj\,|\,adj} and five \texttt{diag\,|\,diag}---forming mixed disjoint unions $\mathcal{U} = \Mcirc \sqcup \mathcal{N}$, while the five remaining \texttt{adj\,|\,diag} partitions stay unmatched as $\Mcirc$.}
+\label{fig:matching}
+\end{figure}
