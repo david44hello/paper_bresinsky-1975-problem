@@ -2,25 +2,32 @@
 
 Author: Dave Goel (ORCID: https://orcid.org/0009-0008-7568-1943)
 
-## Paper & Registry (v3)
+## Papers & Registry
 
-- **Focused paper (v3, 19 pages):** [paper/Goel_Bresinsky_problem_1975_has_a_negative_answer_v3.pdf](paper/Goel_Bresinsky_problem_1975_has_a_negative_answer_v3.pdf)
-- **Public LaTeX source (v3):** [tex/Goel_Bresinsky_problem_1975_has_a_negative_answer_v3.tex](tex/Goel_Bresinsky_problem_1975_has_a_negative_answer_v3.tex)
-- **Permanent record:** https://mathpreprints.org/PVRNE.HNKHA
-- **Hexagon:** https://hexagonmath.org/2611.01354
-- **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24633633
-- **Zenodo (v3):** https://doi.org/10.5281/zenodo.25550725
-- **Expanded companion:** https://doi.org/10.5281/zenodo.24633631
+- **Focused paper (v3, 19 pages):**
+  - PDF: [paper/Goel_Bresinsky_problem_1975_has_a_negative_answer_v3.pdf](paper/Goel_Bresinsky_problem_1975_has_a_negative_answer_v3.pdf)
+  - Public LaTeX source (v3): [tex/Goel_Bresinsky_problem_1975_has_a_negative_answer_v3.tex](tex/Goel_Bresinsky_problem_1975_has_a_negative_answer_v3.tex)
+  - Permanent record: https://mathpreprints.org/PVRNE.HNKHA
+  - Hexagon: https://hexagonmath.org/2611.01354
+  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24633633
+  - Zenodo (v3): https://doi.org/10.5281/zenodo.25550725
+- **Expanded companion (v2, 30 pages — *Bresinsky's problem (1975) has a negative answer, and other miscellanea*):**
+  - PDF: [paper/Goel_Bresinsky_problem_1975_has_a_negative_answer_and_other_miscellanea_v2.pdf](paper/Goel_Bresinsky_problem_1975_has_a_negative_answer_and_other_miscellanea_v2.pdf)
+  - Public LaTeX source (v2): [tex/Goel_Bresinsky_problem_1975_has_a_negative_answer_and_other_miscellanea_v2.tex](tex/Goel_Bresinsky_problem_1975_has_a_negative_answer_and_other_miscellanea_v2.tex)
+  - Permanent record: https://mathpreprints.org/VLPFV.BXVZT
+  - Hexagon: https://hexagonmath.org/2611.01353
+  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24633631
+  - Zenodo (v2): https://doi.org/10.5281/zenodo.25577635
 - **Cryptographic timestamp proofs:** [timestamps](https://github.com/david44hello/paper_bresinsky-1975-problem/tree/main/timestamps)
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_bresinsky-1975-problem/tree/v1.00/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-11-30-000031` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-11-30-000031&version=1 registers 11 selected statements, covering numerical-semigroup and graded Betti results, on tag https://github.com/david44hello/paper_bresinsky-1975-problem/tree/v1.02/lean ). All 53 checked statements (46 main and 7 Boolean-cube declarations, which collectively prove the numerical-semigroup and actual graded Betti number results of Theorems 1.1–1.3, Corollary 1.4 including t(S) ≤ 473, and Theorem 1.5 including S(5) ≤ 60, with internal hypotheses of four intermediate declarations discharged within the same Lean codebase) are proved unconditionally using only Lean's three standard axioms. The 120,005 application via the external type bound 40, the Kunz Gorenstein criterion, completed-ring and nearly Gorenstein interpretations, and the expanded companion are not formalized in Lean.
+Lean 4 source: https://github.com/david44hello/paper_bresinsky-1975-problem/tree/v1.00/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-11-30-000031` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-11-30-000031&version=1 registers 11 selected statements, covering numerical-semigroup and graded Betti results, on tag https://github.com/david44hello/paper_bresinsky-1975-problem/tree/v1.02/lean ). All 53 checked statements (46 main and 7 Boolean-cube declarations proving the numerical-semigroup and graded Betti results of Theorems 1.1–1.3, Corollary 1.4 including the 473 type bound, and Theorem 1.5 including the 60 symmetric bound, with internal hypotheses of eight intermediate declarations discharged within the same Lean codebase) are proved unconditionally using only Lean's three standard axioms. The 120,005 application via the external type bound 40, the Kunz Gorenstein criterion, completed-ring and nearly Gorenstein interpretations, and all additional expanded-edition results (Theorem 1.6 and Section 7 on the exact minimal presentation and Macaulay2 Betti tables, Theorem 1.7 and Section 8 on the computer-certified symmetric bound 41, and Section 9 open problems) are not formalized as stated.
 
 ## What is in this repository
 
-- `paper/` — frozen PDF of the focused paper (`Goel_Bresinsky_problem_1975_has_a_negative_answer_v3.pdf`, v3, 19 pages).
-- `tex/` — public LaTeX source (`Goel_Bresinsky_problem_1975_has_a_negative_answer_v3.tex` and `figures/`, v3).
+- `paper/` — frozen PDFs of the focused paper (`Goel_Bresinsky_problem_1975_has_a_negative_answer_v3.pdf`, v3, 19 pages) and expanded companion (`Goel_Bresinsky_problem_1975_has_a_negative_answer_and_other_miscellanea_v2.pdf`, v2).
+- `tex/` — public LaTeX sources (`Goel_Bresinsky_problem_1975_has_a_negative_answer_v3.tex`, `Goel_Bresinsky_problem_1975_has_a_negative_answer_and_other_miscellanea_v2.tex`, and `figures/`).
 - [lean/](lean/) — Lean 4 statements and unconditional proofs (pinned at tag [`v1.00`](https://github.com/david44hello/paper_bresinsky-1975-problem/tree/v1.00/lean); from Lean's three standard axioms alone) of Theorems 1.1–1.3, Corollary 1.4 (including t(S) ≤ 473), and Theorem 1.5 on their stated numerical-semigroup domains, together with `lean/README.md`, claim map, and check script.
 - [comparator/](comparator/) — independently specified theorem statements and configuration for comparing them against the proof library with `lake comparator`.
 - [programs/](programs/) — standalone symbolic and exact-arithmetic verification scripts (Python/SymPy and Macaulay2) accompanying Sections 7.4, 8.2, and 8.3 of the expanded paper.
