@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-23 18:51:51 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: b122a4927e1ac69676e4ee3c99830ce817228bc3f370833a88665e080b06e36c
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-23 18:51:49 UTC (signed by DigiCert, serial 0xCD44E62A39E293C9AECE4F138BE3D870; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-23 18:51 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981347 at 2026-12-23 21:18:57 UTC (block hash 000000000000000000002980d30acf2d0a652c6a4c08beb91af93e588d8cf6a9; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 b122a4927e1ac69676e4ee3c99830ce817228bc3f370833a88665e080b06e36c) at 2026-12-23 18:51:49 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_Bresinsky_problem_1975_has_a_negative_answer_and_other_miscellanea_v2_frozen.pdf.tsr certifies Goel_Bresinsky_problem_1975_has_a_negative_answer_and_other_miscellanea_v2_frozen.pdf (SHA-256 011faf01beb1a63ecc0d68e3ac23b9d39c78a141f60892cd0e74d0d4ae759fce) at 2026-12-23 18:51:49 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 b122a4927e1ac69676e4ee3c99830ce817228bc3f370833a88665e080b06e36c) — Pending Bitcoin confirmation — submitted 2026-12-23 18:51 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_Bresinsky_problem_1975_has_a_negative_answer_and_other_miscellanea_v2_frozen.pdf.ots certifies Goel_Bresinsky_problem_1975_has_a_negative_answer_and_other_miscellanea_v2_frozen.pdf (SHA-256 011faf01beb1a63ecc0d68e3ac23b9d39c78a141f60892cd0e74d0d4ae759fce) — Pending Bitcoin confirmation — submitted 2026-12-23 18:51 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 b122a4927e1ac69676e4ee3c99830ce817228bc3f370833a88665e080b06e36c) — Confirmed in Bitcoin block #981347 at 2026-12-23 21:18:57 UTC (block 000000000000000000002980d30acf2d0a652c6a4c08beb91af93e588d8cf6a9).
+- OpenTimestamps (.ots): Goel_Bresinsky_problem_1975_has_a_negative_answer_and_other_miscellanea_v2_frozen.pdf.ots certifies Goel_Bresinsky_problem_1975_has_a_negative_answer_and_other_miscellanea_v2_frozen.pdf (SHA-256 011faf01beb1a63ecc0d68e3ac23b9d39c78a141f60892cd0e74d0d4ae759fce) — Confirmed in Bitcoin block #981347 at 2026-12-23 21:18:57 UTC (block 000000000000000000002980d30acf2d0a652c6a4c08beb91af93e588d8cf6a9).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
